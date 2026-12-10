@@ -59,7 +59,7 @@ async function anexarEEnviar(page: Page, nome: string, conteudo: Buffer) {
 }
 
 test("CSV válido importado pela tela mostra a contagem de questões adicionadas", async ({ page }) => {
-  // CT-01: importação de CSV UTF-8 válido (massa valido-bom.csv, 2 questões)
+  // CT-03: importação de CSV UTF-8 com BOM (massa valido-bom.csv da E1, 2 questões); cobre também o caminho feliz do CT-01
   const marca = marcaUnica("IMP");
   marcasCriadas.push(marca);
   await abrirTelaDeImportacao(page);
