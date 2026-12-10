@@ -1,0 +1,95 @@
+name: Testes funcionais
+
+# Roda as suítes da Entrega Única a cada push e a cada pull request para a main:
+# API (pytest + requests), UI (Playwright) e, como extra, a suíte de unidade com cobertura.
+on:
+  push:
+  pull_request:
+    branches: [main]
+
+jobs:
+  testes:
+    name: API + UI + unidade
+    runs-on: ubuntu-latest
+
+    # Postgres efêmero, só para o job. As credenciais são de teste e batem com o docker-compose.
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: enade
+          POSTGRES_PASSWORD: enade_dev
+          POSTGRES_DB: enade
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U enade -d enade"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 20
+
+    env:
+      DATABASE_URL: postgresql://enade:enade_dev@localhost:5432/enade?schema=public
+      DIRECT_URL: postgresql://enade:enade_dev@localhost:5432/enade?schema=public
+      # Segredo de teste do job efêmero (não é segredo real). Sem ele o app não sobe em modo produção.
+      JWT_SECRET: ci-segredo-de-teste-entrega-unica-0123456789abcdef
+      STORAGE_DRIVER: local
+      EMAIL_DRIVER: console
+      E2E_DEBUG_EMAIL: "1"
+      API_BASE_URL: http://localhost:3100
+      UI_BASE_URL: http://localhost:3100
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Instalar dependências do app
+        run: npm ci
+
+      - name: Instalar dependências da suíte de API
+        run: pip install -r tests/api/requirements.txt
+
+      - name: Instalar o Chromium do Playwright
+        run: npx playwright install --with-deps chromium
+
+      - name: Banco (migrations + seed)
+        run: |
+          ./node_modules/.bin/prisma migrate deploy
+          npx tsx prisma/seed.ts
+
+      - name: Build do app
+        run: npm run build:e2e
+
+      - name: Subir o app na porta 3100 e esperar o health
+        run: |
+          nohup npm run start:e2e -- -p 3100 > app.log 2>&1 &
+          npx --yes wait-on@8.0.1 --timeout 120000 http://localhost:3100/api/health
+
+      - name: Suíte de API (pytest + requests)
+        run: pytest tests/api -v --junitxml=evidencias-ci/api-junit.xml
+
+      - name: Suíte de UI (Playwright)
+        run: npx playwright test -c playwright.ui.config.ts --reporter=list,junit
+        env:
+          PLAYWRIGHT_JUNIT_OUTPUT_NAME: evidencias-ci/ui-junit.xml
+
+      - name: Extra · suíte de unidade com cobertura
+        run: npm run test:unit:cobertura
+
+      - name: Guardar relatórios do job
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: relatorios-testes
+          path: |
+            evidencias-ci/
+            app.log
+          retention-days: 30
