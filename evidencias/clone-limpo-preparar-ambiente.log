@@ -1,0 +1,199 @@
+# Preparação do ambiente num clone limpo do GitHub (git clone + ./scripts/preparar-ambiente.sh), 09/12/2026
+== Checando pré-requisitos
+== Postgres (Docker, porta 5434)
+ Network clone-professor_default Creating 
+ Network clone-professor_default Created 
+ Volume clone-professor_enade_testes_pgdata Creating 
+ Volume clone-professor_enade_testes_pgdata Created 
+ Container enade_testes_db Creating 
+ Container enade_testes_db Created 
+ Container enade_testes_db Starting 
+ Container enade_testes_db Started 
+== Dependências do app
+npm warn deprecated inflight@1.0.6: This module is not supported, and leaks memory. Do not use it. Check out lru-cache if you want a good and tested way to coalesce async requests by a key value, which is much more comprehensive and powerful.
+npm warn deprecated @humanwhocodes/config-array@0.13.0: Use @eslint/config-array instead
+npm warn deprecated rimraf@3.0.2: Rimraf versions prior to v4 are no longer supported
+npm warn deprecated glob@7.2.3: Old versions of glob are not supported, and contain widely publicized security vulnerabilities, which have been fixed in the current version. Please update. Support for old versions may be purchased (at exorbitant rates) by contacting i@izs.me
+npm warn deprecated @humanwhocodes/object-schema@2.0.3: Use @eslint/object-schema instead
+npm warn deprecated glob@10.3.10: Old versions of glob are not supported, and contain widely publicized security vulnerabilities, which have been fixed in the current version. Please update. Support for old versions may be purchased (at exorbitant rates) by contacting i@izs.me
+npm warn deprecated eslint@8.57.1: This version is no longer supported. Please see https://eslint.org/version-support for other options.
+
+added 456 packages, and audited 457 packages in 35s
+
+160 packages are looking for funding
+  run `npm fund` for details
+
+25 vulnerabilities (11 moderate, 12 high, 2 critical)
+
+To address issues that do not require attention, run:
+  npm audit fix
+
+To address all issues (including breaking changes), run:
+  npm audit fix --force
+
+Run `npm audit` for details.
+npm warn allow-scripts 7 packages have install scripts not yet covered by allowScripts:
+npm warn allow-scripts   @prisma/client@6.19.3 (postinstall: node scripts/postinstall.js)
+npm warn allow-scripts   @prisma/engines@6.19.3 (postinstall: node scripts/postinstall.js)
+npm warn allow-scripts   esbuild@0.28.2 (postinstall: node install.js)
+npm warn allow-scripts   fsevents@2.3.3 (install: (install scripts present))
+npm warn allow-scripts   fsevents@2.3.2 (install: (install scripts present))
+npm warn allow-scripts   prisma@6.19.3 (preinstall: node scripts/preinstall-entry.js)
+npm warn allow-scripts   unrs-resolver@1.12.2 (postinstall: node postinstall.js)
+npm warn allow-scripts
+npm warn allow-scripts Run `npm approve-scripts --allow-scripts-pending` to review, or `npm approve-scripts <pkg>` to allow.
+== Chromium do Playwright
+== Dependências da suíte de API (venv em tests/api/.venv)
+
+[notice] A new release of pip is available: 26.2.2 -> 26.3
+[notice] To update, run: /private/tmp/claude-501/-Users-camilamoi-Documents-Time-Management--maestri-roles-4a16c9d3-a27f-497a-9f83-21094daff7ff/2f555525-1194-448a-b1fa-e2d5e06f8e3e/scratchpad/clone-professor/tests/api/.venv/bin/python3.15 -m pip install --upgrade pip
+== Banco: migrations + seed
+warn The configuration property `package.json#prisma` is deprecated and will be removed in Prisma 7. Please migrate to a Prisma config file (e.g., `prisma.config.ts`).
+For more information, see: https://pris.ly/prisma-config
+
+Environment variables loaded from .env
+Prisma schema loaded from prisma/schema.prisma
+Datasource "db": PostgreSQL database "enade", schema "public" at "localhost:5434"
+
+4 migrations found in prisma/migrations
+
+Applying migration `20260904173555_fundacao`
+Applying migration `20260904173810_modelo_onda1`
+Applying migration `20260910092122_tipos_questao`
+Applying migration `20260914173604_recuperacao_senha`
+
+┌─────────────────────────────────────────────────────────┐
+│  Update available 6.19.3 -> 8.0.0-rc.42                 │
+│                                                         │
+│  This is a major update - please follow the guide at    │
+│  https://pris.ly/d/major-version-upgrade                │
+│                                                         │
+│  Run the following to update                            │
+│    npm i --save-dev prisma@latest                       │
+│    npm i @prisma/client@latest                          │
+└─────────────────────────────────────────────────────────┘
+The following migration(s) have been applied:
+
+migrations/
+  └─ 20260904173555_fundacao/
+    └─ migration.sql
+  └─ 20260904173810_modelo_onda1/
+    └─ migration.sql
+  └─ 20260910092122_tipos_questao/
+    └─ migration.sql
+  └─ 20260914173604_recuperacao_senha/
+    └─ migration.sql
+      
+All migrations have been successfully applied.
+warn The configuration property `package.json#prisma` is deprecated and will be removed in Prisma 7. Please migrate to a Prisma config file (e.g., `prisma.config.ts`).
+For more information, see: https://pris.ly/prisma-config
+
+Environment variables loaded from .env
+Running seed command `node_modules/.bin/tsx prisma/seed.ts` ...
+Seed concluido.
+alunos=46 questoes=38 (discursivas=4) inscritos em "Preparatório ENADE"=45 tentativas nas provas dela=123 discursivas aguardando correcao=12
+
+🌱  The seed command has been executed.
+== Build de produção do app (.next-e2e)
+
+> app@0.1.0 build:e2e
+> NEXT_DIST_DIR=.next-e2e next build
+
+  ▲ Next.js 14.2.35
+  - Environments: .env
+
+   Creating an optimized production build ...
+ ✓ Compiled successfully
+   Linting and checking validity of types ...
+   Collecting page data ...
+   Generating static pages (0/22) ...
+   Generating static pages (5/22) 
+   Generating static pages (10/22) 
+   Generating static pages (16/22) 
+ ✓ Generating static pages (22/22)
+   Finalizing page optimization ...
+   Collecting build traces ...
+
+Route (app)                                       Size     First Load JS
+┌ ○ /                                             176 B          96.1 kB
+├ ○ /_not-found                                   875 B          88.2 kB
+├ ƒ /aluno                                        1.9 kB          102 kB
+├ ƒ /aluno/historico                              4.11 kB         100 kB
+├ ƒ /aluno/historico/[turmaId]                    4.01 kB         100 kB
+├ ƒ /aluno/perfil                                 137 B           102 kB
+├ ƒ /aluno/provas/[tentativaId]                   6.11 kB        93.4 kB
+├ ƒ /aluno/resultados/[tentativaId]               3.77 kB          91 kB
+├ ƒ /aluno/resultados/[tentativaId]/correcao      132 B          91.3 kB
+├ ƒ /aluno/turmas/[id]                            5.09 kB        92.4 kB
+├ ƒ /api/assuntos                                 0 B                0 B
+├ ƒ /api/auth/cadastro                            0 B                0 B
+├ ƒ /api/auth/login                               0 B                0 B
+├ ƒ /api/auth/logout                              0 B                0 B
+├ ƒ /api/auth/me                                  0 B                0 B
+├ ƒ /api/auth/recuperar                           0 B                0 B
+├ ƒ /api/auth/redefinir                           0 B                0 B
+├ ƒ /api/cursos/ofertas                           0 B                0 B
+├ ƒ /api/dev/ultimo-email                         0 B                0 B
+├ ƒ /api/health                                   0 B                0 B
+├ ƒ /api/historico                                0 B                0 B
+├ ƒ /api/materiais/[id]                           0 B                0 B
+├ ƒ /api/materiais/[id]/arquivo                   0 B                0 B
+├ ƒ /api/materias                                 0 B                0 B
+├ ƒ /api/perfil                                   0 B                0 B
+├ ƒ /api/perfil/foto                              0 B                0 B
+├ ƒ /api/perfil/foto/[usuarioId]                  0 B                0 B
+├ ƒ /api/perfil/senha                             0 B                0 B
+├ ƒ /api/provas                                   0 B                0 B
+├ ƒ /api/provas/[id]                              0 B                0 B
+├ ƒ /api/provas/[id]/correcoes                    0 B                0 B
+├ ƒ /api/provas/[id]/prazo                        0 B                0 B
+├ ƒ /api/provas/[id]/publicar                     0 B                0 B
+├ ƒ /api/provas/[id]/tentativas                   0 B                0 B
+├ ƒ /api/questoes                                 0 B                0 B
+├ ƒ /api/questoes/[id]                            0 B                0 B
+├ ƒ /api/questoes/[id]/imagem                     0 B                0 B
+├ ƒ /api/questoes/[id]/versao                     0 B                0 B
+├ ƒ /api/questoes/importar                        0 B                0 B
+├ ƒ /api/questoes/template                        0 B                0 B
+├ ƒ /api/stats/provas/[id]                        0 B                0 B
+├ ƒ /api/stats/turmas                             0 B                0 B
+├ ƒ /api/stats/turmas/[id]/provas                 0 B                0 B
+├ ƒ /api/tentativas/[id]                          0 B                0 B
+├ ƒ /api/tentativas/[id]/correcao                 0 B                0 B
+├ ƒ /api/tentativas/[id]/correcoes/[questaoId]    0 B                0 B
+├ ƒ /api/tentativas/[id]/entregar                 0 B                0 B
+├ ƒ /api/tentativas/[id]/respostas                0 B                0 B
+├ ƒ /api/tentativas/[id]/resultado                0 B                0 B
+├ ƒ /api/turmas                                   0 B                0 B
+├ ƒ /api/turmas/[id]                              0 B                0 B
+├ ƒ /api/turmas/[id]/alunos                       0 B                0 B
+├ ƒ /api/turmas/[id]/alunos/[alunoId]             0 B                0 B
+├ ƒ /api/turmas/[id]/inscricao                    0 B                0 B
+├ ƒ /api/turmas/[id]/materiais                    0 B                0 B
+├ ƒ /api/turmas/entrar                            0 B                0 B
+├ ○ /cadastro                                     4.66 kB         101 kB
+├ ○ /login                                        4.24 kB         100 kB
+├ ƒ /professor                                    2.98 kB         103 kB
+├ ƒ /professor/estatisticas                       4.16 kB         100 kB
+├ ƒ /professor/estatisticas/[turmaId]             4.53 kB         100 kB
+├ ƒ /professor/estatisticas/provas/[provaId]      4.82 kB         101 kB
+├ ƒ /professor/perfil                             137 B           102 kB
+├ ƒ /professor/provas/[provaId]/correcoes         4.75 kB          92 kB
+├ ƒ /professor/questoes                           8.85 kB         105 kB
+├ ƒ /professor/tentativas/[tentativaId]/correcao  132 B          91.3 kB
+├ ƒ /professor/turmas/[id]                        11.8 kB        99.1 kB
+├ ƒ /professor/turmas/[id]/provas/[provaId]       5.44 kB        92.7 kB
+├ ○ /recuperar-senha                              3.76 kB        99.7 kB
+└ ○ /redefinir-senha                              4.21 kB         100 kB
++ First Load JS shared by all                     87.3 kB
+  ├ chunks/117-3d33f1980da5cbc7.js                31.7 kB
+  ├ chunks/fd9d1056-1ac2737fcdb1471b.js           53.7 kB
+  └ other shared chunks (total)                   1.88 kB
+
+
+○  (Static)   prerendered as static content
+ƒ  (Dynamic)  server-rendered on demand
+
+
+Pronto. Terminal 1: npm run app:testes
+        Terminal 2: npm run test:api   e   npm run test:ui

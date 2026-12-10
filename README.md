@@ -90,7 +90,7 @@ Cada teste confere o status e o corpo da resposta (campos e valores).
 
 ## Evidência de execução
 
-Execução real em 09/12/2026, na máquina local, com o app na porta 3100 e o banco no Docker:
+Execução real em 09/12/2026, feita do jeito que este README manda: `git clone` deste repositório numa pasta vazia, `./scripts/preparar-ambiente.sh`, `npm run app:testes` num terminal e as suítes no outro. O log completo da preparação está em [`evidencias/clone-limpo-preparar-ambiente.log`](evidencias/clone-limpo-preparar-ambiente.log).
 
 | Suíte | Resultado | Arquivos |
 |---|---|---|
@@ -109,8 +109,18 @@ O pipeline de CI (badge no topo) roda as três suítes de novo, do zero, num run
 | Mocks ou stubs | Dublês isolam o PrismaClient (banco PostgreSQL), uma dependência externa, para o teste de unidade não precisar de banco no ar. O motivo está documentado no cabeçalho de cada dublê | [`tests/unit/_duble-prisma.ts`](tests/unit/_duble-prisma.ts) · [`tests/unit/_duble-banco-crud.ts`](tests/unit/_duble-banco-crud.ts) |
 | Pipeline de CI/CD | GitHub Actions roda as suítes de API, UI e unidade a cada push e a cada pull request para a main, com badge de status no topo deste README | [`.github/workflows/testes-funcionais.yml`](.github/workflows/testes-funcionais.yml) · aba Actions |
 
-## Limitações conhecidas
+## Reprodutibilidade e problemas comuns
 
-- As suítes dependem do seed: as contas do professor e da aluna e a turma TEC-301. Rodar sem o seed falha já na preparação, com mensagem clara.
-- O login tem limite de 5 falhas por minuto por IP. As suítes fazem no máximo 2 logins com falha cada uma. Rodar a suíte de UI mais de 4 vezes no mesmo minuto pode estourar o limite.
-- A suíte de API não apaga os dados que cria (provas e tentativas com uuid). Eles não afetam outra execução, mas acumulam no banco local.
+O roteiro deste README foi testado num clone limpo do GitHub e também no CI (badge no topo). As suítes foram rodadas 3 vezes seguidas no mesmo minuto, todas verdes. O limite de 5 logins com falha por minuto não é atingido, porque cada login bem-sucedido zera o contador do app.
+
+O `preparar-ambiente.sh` confere os pré-requisitos antes de começar e para com uma mensagem clara se faltar algo. O script pode ser rodado de novo sem problema.
+
+| Sintoma | Causa | O que fazer |
+|---|---|---|
+| "O Docker está instalado mas não está rodando" | Docker Desktop fechado | abrir o Docker Desktop e rodar o script de novo |
+| "A porta 5434 já está em uso" | outro Postgres na máquina | liberar a porta 5434 |
+| `npm run app:testes` diz que a porta 3100 está em uso | outro serviço na 3100 | encerrar esse serviço |
+| suíte falha com "conexão recusada" | o app não está rodando | deixar `npm run app:testes` aberto no terminal 1 |
+| Windows | o script é bash | rodar pelo WSL ou pelo Git Bash |
+
+As suítes dependem do seed (contas do professor e da aluna e turma TEC-301), que o script aplica. Os dados que os testes criam levam uma marca única, então execuções repetidas não interferem entre si. A suíte de UI apaga o que cria ao final.

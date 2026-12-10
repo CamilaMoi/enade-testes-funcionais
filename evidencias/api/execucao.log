@@ -1,8 +1,12 @@
+
+> app@0.1.0 test:api
+> tests/api/.venv/bin/pytest tests/api -v --junitxml=evidencias/api/junit.xml --html=evidencias/api/relatorio.html --self-contained-html
+
 ============================= test session starts ==============================
-platform darwin -- Python 3.15.2, pytest-9.2.0, pluggy-1.7.0 -- /Users/camilamoi/Documents/enade-testes-funcionais/tests/api/.venv/bin/python3.15
+platform darwin -- Python 3.15.2, pytest-9.2.0, pluggy-1.7.0 -- /private/tmp/claude-501/-Users-camilamoi-Documents-Time-Management--maestri-roles-4a16c9d3-a27f-497a-9f83-21094daff7ff/2f555525-1194-448a-b1fa-e2d5e06f8e3e/scratchpad/clone-professor/tests/api/.venv/bin/python3.15
 cachedir: .pytest_cache
 metadata: {'Python': '3.15.2', 'Platform': 'macOS-26.5.2-arm64-arm-64bit-Mach-O', 'Packages': {'pytest': '9.2.0', 'pluggy': '1.7.0'}, 'Plugins': {'metadata': '3.1.1', 'html': '4.2.0'}}
-rootdir: /Users/camilamoi/Documents/enade-testes-funcionais/tests/api
+rootdir: /private/tmp/claude-501/-Users-camilamoi-Documents-Time-Management--maestri-roles-4a16c9d3-a27f-497a-9f83-21094daff7ff/2f555525-1194-448a-b1fa-e2d5e06f8e3e/scratchpad/clone-professor/tests/api
 configfile: pytest.ini
 plugins: metadata-3.1.1, html-4.2.0
 collecting ... collected 23 items
@@ -31,6 +35,6 @@ tests/api/test_turmas_health.py::test_health_200_ok PASSED               [ 91%]
 tests/api/test_turmas_health.py::test_listar_turmas_professor PASSED     [ 95%]
 tests/api/test_turmas_health.py::test_listar_turmas_sem_sessao_401 PASSED [100%]
 
-- generated xml file: /Users/camilamoi/Documents/enade-testes-funcionais/evidencias/api/junit.xml -
-- Generated html report: file:///Users/camilamoi/Documents/enade-testes-funcionais/evidencias/api/relatorio.html -
-============================== 23 passed in 0.54s ==============================
+- generated xml file: /private/tmp/claude-501/-Users-camilamoi-Documents-Time-Management--maestri-roles-4a16c9d3-a27f-497a-9f83-21094daff7ff/2f555525-1194-448a-b1fa-e2d5e06f8e3e/scratchpad/clone-professor/evidencias/api/junit.xml -
+- Generated html report: file:///private/tmp/claude-501/-Users-camilamoi-Documents-Time-Management--maestri-roles-4a16c9d3-a27f-497a-9f83-21094daff7ff/2f555525-1194-448a-b1fa-e2d5e06f8e3e/scratchpad/clone-professor/evidencias/api/relatorio.html -
+============================== 23 passed in 0.53s ==============================

@@ -1,16 +1,20 @@
 
+> app@0.1.0 test:ui
+> playwright test -c playwright.ui.config.ts
+
+
 Running 11 tests using 1 worker
 
   ✓   1 [chromium] › tests/ui/01-autenticacao.spec.ts:8:7 › Autenticação pela interface › aluna faz login e cai na área do aluno (285ms)
-  ✓   2 [chromium] › tests/ui/01-autenticacao.spec.ts:17:7 › Autenticação pela interface › professor faz login e cai na área do professor (374ms)
-  ✓   3 [chromium] › tests/ui/01-autenticacao.spec.ts:25:7 › Autenticação pela interface › senha errada mostra erro e mantém o usuário em /login (335ms)
-  ✓   4 [chromium] › tests/ui/01-autenticacao.spec.ts:40:7 › Autenticação pela interface › rota protegida sem sessão redireciona para /login (236ms)
-  ✓   5 [chromium] › tests/ui/02-importacao-questoes.spec.ts:61:5 › CSV válido importado pela tela mostra a contagem de questões adicionadas (442ms)
-  ✓   6 [chromium] › tests/ui/02-importacao-questoes.spec.ts:83:5 › arquivo completamente vazio mostra erro claro e não importa nada (489ms)
-  ✓   7 [chromium] › tests/ui/02-importacao-questoes.spec.ts:92:5 › arquivo só com cabeçalho mostra erro distinto do arquivo vazio (495ms)
-  ✓   8 [chromium] › tests/ui/02-importacao-questoes.spec.ts:101:5 › CSV com linhas inválidas lista cada linha com um único motivo (414ms)
-  ✓   9 [chromium] › tests/ui/03-realizacao-prova.spec.ts:116:5 › aluna inicia a prova pela tela e vê a questão 1 de 3 com cronômetro (673ms)
-  ✓  10 [chromium] › tests/ui/03-realizacao-prova.spec.ts:130:5 › resposta marcada continua marcada depois de recarregar a página (791ms)
+  ✓   2 [chromium] › tests/ui/01-autenticacao.spec.ts:17:7 › Autenticação pela interface › professor faz login e cai na área do professor (366ms)
+  ✓   3 [chromium] › tests/ui/01-autenticacao.spec.ts:25:7 › Autenticação pela interface › senha errada mostra erro e mantém o usuário em /login (327ms)
+  ✓   4 [chromium] › tests/ui/01-autenticacao.spec.ts:40:7 › Autenticação pela interface › rota protegida sem sessão redireciona para /login (233ms)
+  ✓   5 [chromium] › tests/ui/02-importacao-questoes.spec.ts:61:5 › CSV válido importado pela tela mostra a contagem de questões adicionadas (528ms)
+  ✓   6 [chromium] › tests/ui/02-importacao-questoes.spec.ts:83:5 › arquivo completamente vazio mostra erro claro e não importa nada (498ms)
+  ✓   7 [chromium] › tests/ui/02-importacao-questoes.spec.ts:92:5 › arquivo só com cabeçalho mostra erro distinto do arquivo vazio (475ms)
+  ✓   8 [chromium] › tests/ui/02-importacao-questoes.spec.ts:101:5 › CSV com linhas inválidas lista cada linha com um único motivo (516ms)
+  ✓   9 [chromium] › tests/ui/03-realizacao-prova.spec.ts:116:5 › aluna inicia a prova pela tela e vê a questão 1 de 3 com cronômetro (694ms)
+  ✓  10 [chromium] › tests/ui/03-realizacao-prova.spec.ts:130:5 › resposta marcada continua marcada depois de recarregar a página (688ms)
   ✓  11 [chromium] › tests/ui/03-realizacao-prova.spec.ts:151:5 › entrega com confirmação mostra tela de entregue e bloqueia nova resposta (1.0s)
 
-  11 passed (6.2s)
+  11 passed (6.1s)
