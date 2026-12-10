@@ -33,6 +33,7 @@ Noutro terminal:
 | Suíte | Ferramenta | Comando |
 |---|---|---|
 | API | pytest + requests | `npm run test:api` |
+| UI | Playwright (Chromium) | `npm run test:ui` |
 
 ## Suíte de API
 

@@ -1,0 +1,85 @@
+<testsuites id="" name="" tests="11" failures="0" skipped="0" errors="0" time="6.156051">
+<testsuite name="01-autenticacao.spec.ts" timestamp="2026-12-10T02:25:34.224Z" hostname="chromium" tests="4" failures="0" skipped="0" time="1.23" errors="0">
+<testcase name="Autenticação pela interface › aluna faz login e cai na área do aluno" classname="01-autenticacao.spec.ts" time="0.285">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|artefatos/01-autenticacao-Autenticaç-ba194-ogin-e-cai-na-área-do-aluno-chromium/test-finished-1.png]]
+]]>
+</system-out>
+</testcase>
+<testcase name="Autenticação pela interface › professor faz login e cai na área do professor" classname="01-autenticacao.spec.ts" time="0.374">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|artefatos/01-autenticacao-Autenticaç-3c90d--e-cai-na-área-do-professor-chromium/test-finished-1.png]]
+]]>
+</system-out>
+</testcase>
+<testcase name="Autenticação pela interface › senha errada mostra erro e mantém o usuário em /login" classname="01-autenticacao.spec.ts" time="0.335">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|artefatos/01-autenticacao-Autenticaç-b9061-e-mantém-o-usuário-em-login-chromium/test-finished-1.png]]
+]]>
+</system-out>
+</testcase>
+<testcase name="Autenticação pela interface › rota protegida sem sessão redireciona para /login" classname="01-autenticacao.spec.ts" time="0.236">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|artefatos/01-autenticacao-Autenticaç-24d8a-ssão-redireciona-para-login-chromium/test-finished-1.png]]
+]]>
+</system-out>
+</testcase>
+</testsuite>
+<testsuite name="02-importacao-questoes.spec.ts" timestamp="2026-12-10T02:25:34.224Z" hostname="chromium" tests="4" failures="0" skipped="0" time="1.84" errors="0">
+<testcase name="CSV válido importado pela tela mostra a contagem de questões adicionadas" classname="02-importacao-questoes.spec.ts" time="0.442">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|artefatos/02-importacao-questoes-CSV-18fe4-gem-de-questões-adicionadas-chromium/test-finished-1.png]]
+]]>
+</system-out>
+</testcase>
+<testcase name="arquivo completamente vazio mostra erro claro e não importa nada" classname="02-importacao-questoes.spec.ts" time="0.489">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|artefatos/02-importacao-questoes-arq-2bf4e-ro-claro-e-não-importa-nada-chromium/test-finished-1.png]]
+]]>
+</system-out>
+</testcase>
+<testcase name="arquivo só com cabeçalho mostra erro distinto do arquivo vazio" classname="02-importacao-questoes.spec.ts" time="0.495">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|artefatos/02-importacao-questoes-arq-03f8c-o-distinto-do-arquivo-vazio-chromium/test-finished-1.png]]
+]]>
+</system-out>
+</testcase>
+<testcase name="CSV com linhas inválidas lista cada linha com um único motivo" classname="02-importacao-questoes.spec.ts" time="0.414">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|artefatos/02-importacao-questoes-CSV-36fe3-a-linha-com-um-único-motivo-chromium/test-finished-1.png]]
+]]>
+</system-out>
+</testcase>
+</testsuite>
+<testsuite name="03-realizacao-prova.spec.ts" timestamp="2026-12-10T02:25:34.224Z" hostname="chromium" tests="3" failures="0" skipped="0" time="2.467" errors="0">
+<testcase name="aluna inicia a prova pela tela e vê a questão 1 de 3 com cronômetro" classname="03-realizacao-prova.spec.ts" time="0.673">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|artefatos/03-realizacao-prova-aluna--e63df-estão-1-de-3-com-cronômetro-chromium/test-finished-1.png]]
+]]>
+</system-out>
+</testcase>
+<testcase name="resposta marcada continua marcada depois de recarregar a página" classname="03-realizacao-prova.spec.ts" time="0.791">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|artefatos/03-realizacao-prova-respos-a032a-pois-de-recarregar-a-página-chromium/test-finished-1.png]]
+]]>
+</system-out>
+</testcase>
+<testcase name="entrega com confirmação mostra tela de entregue e bloqueia nova resposta" classname="03-realizacao-prova.spec.ts" time="1.003">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|artefatos/03-realizacao-prova-entreg-ddc95-ue-e-bloqueia-nova-resposta-chromium/test-finished-1.png]]
+]]>
+</system-out>
+</testcase>
+</testsuite>
+</testsuites>
