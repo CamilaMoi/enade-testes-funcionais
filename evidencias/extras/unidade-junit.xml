@@ -1,0 +1,360 @@
+<?xml version="1.0" encoding="utf-8"?>
+<testsuites>
+	<testsuite name="montarRequisicaoResend" time="0.005117" disabled="0" errors="0" tests="11" failures="0" skipped="0" hostname="MacBook-Pro-de-Camila.local">
+		<testcase name="aponta para o endpoint de envio da API do Resend" time="0.001134" classname="test" file="/Users/camilamoi/Documents/enade-testes-funcionais/tests/unit/email-resend.test.ts"/>
+		<testcase name="envia a chave como Bearer e declara o corpo como JSON" time="0.000172" classname="test" file="/Users/camilamoi/Documents/enade-testes-funcionais/tests/unit/email-resend.test.ts"/>
+		<testcase name="o corpo traz destinatario, assunto e texto no formato do contrato" time="0.000856" classname="test" file="/Users/camilamoi/Documents/enade-testes-funcionais/tests/unit/email-resend.test.ts"/>
+		<testcase name="o corpo e JSON valido (a serializacao nao quebra com acento)" time="0.000164" classname="test" file="/Users/camilamoi/Documents/enade-testes-funcionais/tests/unit/email-resend.test.ts"/>
+		<testcase name="sem from configurado, usa o remetente sandbox default" time="0.000127" classname="test" file="/Users/camilamoi/Documents/enade-testes-funcionais/tests/unit/email-resend.test.ts"/>
+		<testcase name="from vazio tambem cai no default (vazio nao e configuracao)" time="0.000122" classname="test" file="/Users/camilamoi/Documents/enade-testes-funcionais/tests/unit/email-resend.test.ts"/>
+		<testcase name="from preenchido sobrepoe o default" time="0.000123" classname="test" file="/Users/camilamoi/Documents/enade-testes-funcionais/tests/unit/email-resend.test.ts"/>
+		<testcase name="com html, o campo html vai no corpo" time="0.000142" classname="test" file="/Users/camilamoi/Documents/enade-testes-funcionais/tests/unit/email-resend.test.ts"/>
+		<testcase name="sem html, a chave html nao e enviada (nao vai como null nem vazia)" time="0.000280" classname="test" file="/Users/camilamoi/Documents/enade-testes-funcionais/tests/unit/email-resend.test.ts"/>
+		<testcase name="a funcao e pura: chamar duas vezes com a mesma entrada da a mesma saida" time="0.000146" classname="test" file="/Users/camilamoi/Documents/enade-testes-funcionais/tests/unit/email-resend.test.ts"/>
+		<testcase name="a chave de API aparece SO no cabecalho, nunca no corpo" time="0.000066" classname="test" file="/Users/camilamoi/Documents/enade-testes-funcionais/tests/unit/email-resend.test.ts"/>
+	</testsuite>
+	<testsuite name="criarLimitadorTaxa · contagem dentro da janela" time="0.001603" disabled="0" errors="0" tests="6" failures="0" skipped="0" hostname="MacBook-Pro-de-Camila.local">
+		<testcase name="valor limite: permite ate o limite e bloqueia a tentativa seguinte" time="0.000421" classname="test" file="/Users/camilamoi/Documents/enade-testes-funcionais/tests/unit/limitador-taxa.test.ts"/>
+		<testcase name="o contador de restantes decresce de limite-1 ate zero" time="0.000390" classname="test" file="/Users/camilamoi/Documents/enade-testes-funcionais/tests/unit/limitador-taxa.test.ts"/>
+		<testcase name="tentativa bloqueada devolve restantes zero" time="0.000062" classname="test" file="/Users/camilamoi/Documents/enade-testes-funcionais/tests/unit/limitador-taxa.test.ts"/>
+		<testcase name="resetaEm da tentativa PERMITIDA aponta uma janela a frente do agora" time="0.000049" classname="test" file="/Users/camilamoi/Documents/enade-testes-funcionais/tests/unit/limitador-taxa.test.ts"/>
+		<testcase name="resetaEm da tentativa BLOQUEADA aponta quando a MAIS ANTIGA sai da janela" time="0.000047" classname="test" file="/Users/camilamoi/Documents/enade-testes-funcionais/tests/unit/limitador-taxa.test.ts"/>
+		<testcase name="valor limite: limite zero bloqueia ja a primeira tentativa" time="0.000049" classname="test" file="/Users/camilamoi/Documents/enade-testes-funcionais/tests/unit/limitador-taxa.test.ts"/>
+	</testsuite>
+	<testsuite name="criarLimitadorTaxa · deslize da janela" time="0.000392" disabled="0" errors="0" tests="4" failures="0" skipped="0" hostname="MacBook-Pro-de-Camila.local">
+		<testcase name="depois que a janela inteira passa, volta a permitir" time="0.000092" classname="test" file="/Users/camilamoi/Documents/enade-testes-funcionais/tests/unit/limitador-taxa.test.ts"/>
+		<testcase name="valor limite: no instante exato de agora - janela a tentativa antiga ja saiu" time="0.000047" classname="test" file="/Users/camilamoi/Documents/enade-testes-funcionais/tests/unit/limitador-taxa.test.ts"/>
+		<testcase name="valor limite: um milissegundo antes do fim da janela ainda bloqueia" time="0.000058" classname="test" file="/Users/camilamoi/Documents/enade-testes-funcionais/tests/unit/limitador-taxa.test.ts"/>
+		<testcase name="a janela desliza de verdade: tentativas antigas somem uma a uma" time="0.000069" classname="test" file="/Users/camilamoi/Documents/enade-testes-funcionais/tests/unit/limitador-taxa.test.ts"/>
+	</testsuite>
+	<testsuite name="criarLimitadorTaxa · isolamento por chave e reset" time="0.000326" disabled="0" errors="0" tests="5" failures="0" skipped="0" hostname="MacBook-Pro-de-Camila.local">
+		<testcase name="chaves diferentes tem baldes independentes" time="0.000085" classname="test" file="/Users/camilamoi/Documents/enade-testes-funcionais/tests/unit/limitador-taxa.test.ts"/>
+		<testcase name="resetar libera a chave imediatamente" time="0.000045" classname="test" file="/Users/camilamoi/Documents/enade-testes-funcionais/tests/unit/limitador-taxa.test.ts"/>
+		<testcase name="resetar uma chave nao mexe nas outras" time="0.000037" classname="test" file="/Users/camilamoi/Documents/enade-testes-funcionais/tests/unit/limitador-taxa.test.ts"/>
+		<testcase name="resetar chave inexistente e inofensivo" time="0.000033" classname="test" file="/Users/camilamoi/Documents/enade-testes-funcionais/tests/unit/limitador-taxa.test.ts"/>
+		<testcase name="dois limitadores criados separadamente nao compartilham estado" time="0.000036" classname="test" file="/Users/camilamoi/Documents/enade-testes-funcionais/tests/unit/limitador-taxa.test.ts"/>
+	</testsuite>
+	<testsuite name="ipDaRequisicao e chaveAuth" time="0.032199" disabled="0" errors="0" tests="6" failures="0" skipped="0" hostname="MacBook-Pro-de-Camila.local">
+		<testcase name="pega o PRIMEIRO ip da cadeia do x-forwarded-for" time="0.031586" classname="test" file="/Users/camilamoi/Documents/enade-testes-funcionais/tests/unit/limitador-taxa.test.ts"/>
+		<testcase name="recorta espacos em volta do ip" time="0.000115" classname="test" file="/Users/camilamoi/Documents/enade-testes-funcionais/tests/unit/limitador-taxa.test.ts"/>
+		<testcase name="sem o cabecalho devolve 'desconhecido' (nunca string vazia)" time="0.000079" classname="test" file="/Users/camilamoi/Documents/enade-testes-funcionais/tests/unit/limitador-taxa.test.ts"/>
+		<testcase name="valor limite: cabecalho vazio ou so com virgula tambem cai em 'desconhecido'" time="0.000137" classname="test" file="/Users/camilamoi/Documents/enade-testes-funcionais/tests/unit/limitador-taxa.test.ts"/>
+		<testcase name="chaveAuth combina ip e rota, separando baldes por rota" time="0.000104" classname="test" file="/Users/camilamoi/Documents/enade-testes-funcionais/tests/unit/limitador-taxa.test.ts"/>
+		<testcase name="chaveAuth de ips diferentes na mesma rota nao colide" time="0.000082" classname="test" file="/Users/camilamoi/Documents/enade-testes-funcionais/tests/unit/limitador-taxa.test.ts"/>
+	</testsuite>
+	<testsuite name="obterClientePrisma" time="0.006438" disabled="0" errors="0" tests="4" failures="0" skipped="0" hostname="MacBook-Pro-de-Camila.local">
+		<testcase name="cria na primeira chamada e REUSA a mesma instancia nas seguintes" time="0.005362" classname="test" file="/Users/camilamoi/Documents/enade-testes-funcionais/tests/unit/prisma-singleton.test.ts"/>
+		<testcase name="deixa a instancia visivel no store, sob a chave prisma" time="0.000083" classname="test" file="/Users/camilamoi/Documents/enade-testes-funcionais/tests/unit/prisma-singleton.test.ts"/>
+		<testcase name="stores diferentes sao caches independentes" time="0.000075" classname="test" file="/Users/camilamoi/Documents/enade-testes-funcionais/tests/unit/prisma-singleton.test.ts"/>
+		<testcase name="store JA preenchido devolve o que estava la sem chamar a fabrica" time="0.000055" classname="test" file="/Users/camilamoi/Documents/enade-testes-funcionais/tests/unit/prisma-singleton.test.ts"/>
+	</testsuite>
+	<testsuite name="listarAssuntos e listarAssuntosDoProfessor" time="0.013294" disabled="0" errors="0" tests="4" failures="0" skipped="0" hostname="MacBook-Pro-de-Camila.local">
+		<testcase name="listarAssuntos devolve os assuntos do curso com a contagem de questoes" time="0.012247" classname="test" file="/Users/camilamoi/Documents/enade-testes-funcionais/tests/unit/questoes-crud.test.ts"/>
+		<testcase name="listarAssuntos nao vaza assunto de outro curso" time="0.000154" classname="test" file="/Users/camilamoi/Documents/enade-testes-funcionais/tests/unit/questoes-crud.test.ts"/>
+		<testcase name="listarAssuntosDoProfessor cobre TODOS os cursos onde ele tem turma" time="0.000192" classname="test" file="/Users/camilamoi/Documents/enade-testes-funcionais/tests/unit/questoes-crud.test.ts"/>
+		<testcase name="valor limite: professor sem turma nenhuma recebe lista vazia, sem erro" time="0.000105" classname="test" file="/Users/camilamoi/Documents/enade-testes-funcionais/tests/unit/questoes-crud.test.ts"/>
+	</testsuite>
+	<testsuite name="listarQuestoes · escopo, filtro e busca" time="0.001803" disabled="0" errors="0" tests="10" failures="0" skipped="0" hostname="MacBook-Pro-de-Camila.local">
+		<testcase name="lista so questoes dos cursos do professor" time="0.000372" classname="test" file="/Users/camilamoi/Documents/enade-testes-funcionais/tests/unit/questoes-crud.test.ts"/>
+		<testcase name="ordena da mais nova para a mais antiga (id decrescente)" time="0.000137" classname="test" file="/Users/camilamoi/Documents/enade-testes-funcionais/tests/unit/questoes-crud.test.ts"/>
+		<testcase name="filtro por assunto restringe a lista" time="0.000130" classname="test" file="/Users/camilamoi/Documents/enade-testes-funcionais/tests/unit/questoes-crud.test.ts"/>
+		<testcase name="filtrar por assunto INEXISTENTE e 404, nao lista vazia" time="0.000279" classname="test" file="/Users/camilamoi/Documents/enade-testes-funcionais/tests/unit/questoes-crud.test.ts"/>
+		<testcase name="filtrar por assunto de curso ALHEIO e 403, nao lista vazia" time="0.000136" classname="test" file="/Users/camilamoi/Documents/enade-testes-funcionais/tests/unit/questoes-crud.test.ts"/>
+		<testcase name="busca por texto e insensivel a caixa e casa por trecho" time="0.000129" classname="test" file="/Users/camilamoi/Documents/enade-testes-funcionais/tests/unit/questoes-crud.test.ts"/>
+		<testcase name="busca so com espacos e tratada como busca vazia" time="0.000108" classname="test" file="/Users/camilamoi/Documents/enade-testes-funcionais/tests/unit/questoes-crud.test.ts"/>
+		<testcase name="busca sem resultado devolve lista vazia com total zero" time="0.000087" classname="test" file="/Users/camilamoi/Documents/enade-testes-funcionais/tests/unit/questoes-crud.test.ts"/>
+		<testcase name="professor sem turma nenhuma recebe lista vazia paginada e coerente" time="0.000100" classname="test" file="/Users/camilamoi/Documents/enade-testes-funcionais/tests/unit/questoes-crud.test.ts"/>
+		<testcase name="o item da lista traz assunto, tipo, uso em provas e se tem imagem" time="0.000097" classname="test" file="/Users/camilamoi/Documents/enade-testes-funcionais/tests/unit/questoes-crud.test.ts"/>
+	</testsuite>
+	<testsuite name="listarQuestoes · paginacao e truncamento" time="0.000962" disabled="0" errors="0" tests="9" failures="0" skipped="0" hostname="MacBook-Pro-de-Camila.local">
+		<testcase name="valor limite: com exatamente uma pagina cheia ha 1 pagina" time="0.000188" classname="test" file="/Users/camilamoi/Documents/enade-testes-funcionais/tests/unit/questoes-crud.test.ts"/>
+		<testcase name="valor limite: uma questao a mais que a pagina cria a segunda pagina" time="0.000092" classname="test" file="/Users/camilamoi/Documents/enade-testes-funcionais/tests/unit/questoes-crud.test.ts"/>
+		<testcase name="valor limite: pagina 0 ou negativa e corrigida para 1" time="0.000089" classname="test" file="/Users/camilamoi/Documents/enade-testes-funcionais/tests/unit/questoes-crud.test.ts"/>
+		<testcase name="valor limite: pagina alem da ultima cai na ultima (nao devolve tela vazia)" time="0.000063" classname="test" file="/Users/camilamoi/Documents/enade-testes-funcionais/tests/unit/questoes-crud.test.ts"/>
+		<testcase name="valor limite: banco vazio ainda reporta 1 pagina (nao zero)" time="0.000056" classname="test" file="/Users/camilamoi/Documents/enade-testes-funcionais/tests/unit/questoes-crud.test.ts"/>
+		<testcase name="valor limite: enunciado de 180 caracteres NAO e truncado" time="0.000072" classname="test" file="/Users/camilamoi/Documents/enade-testes-funcionais/tests/unit/questoes-crud.test.ts"/>
+		<testcase name="valor limite: enunciado de 181 caracteres e truncado com reticencias" time="0.000065" classname="test" file="/Users/camilamoi/Documents/enade-testes-funcionais/tests/unit/questoes-crud.test.ts"/>
+		<testcase name="o truncamento nao deixa espaco solto antes das reticencias" time="0.000072" classname="test" file="/Users/camilamoi/Documents/enade-testes-funcionais/tests/unit/questoes-crud.test.ts"/>
+		<testcase name="o detalhe devolve o enunciado INTEIRO, mesmo truncado na lista" time="0.000150" classname="test" file="/Users/camilamoi/Documents/enade-testes-funcionais/tests/unit/questoes-crud.test.ts"/>
+	</testsuite>
+	<testsuite name="detalheQuestao" time="0.000403" disabled="0" errors="0" tests="4" failures="0" skipped="0" hostname="MacBook-Pro-de-Camila.local">
+		<testcase name="devolve as alternativas com ordem, texto, justificativa e qual e a correta" time="0.000114" classname="test" file="/Users/camilamoi/Documents/enade-testes-funcionais/tests/unit/questoes-crud.test.ts"/>
+		<testcase name="questao discursiva vem sem alternativas e com a resposta esperada" time="0.000078" classname="test" file="/Users/camilamoi/Documents/enade-testes-funcionais/tests/unit/questoes-crud.test.ts"/>
+		<testcase name="questao inexistente e 404" time="0.000076" classname="test" file="/Users/camilamoi/Documents/enade-testes-funcionais/tests/unit/questoes-crud.test.ts"/>
+		<testcase name="questao de curso alheio e 403, nao 404 e nao o conteudo" time="0.000082" classname="test" file="/Users/camilamoi/Documents/enade-testes-funcionais/tests/unit/questoes-crud.test.ts"/>
+	</testsuite>
+	<testsuite name="criarQuestao" time="0.000510" disabled="0" errors="0" tests="4" failures="0" skipped="0" hostname="MacBook-Pro-de-Camila.local">
+		<testcase name="cria multipla escolha com a alternativa correta marcada pela ordem" time="0.000219" classname="test" file="/Users/camilamoi/Documents/enade-testes-funcionais/tests/unit/questoes-crud.test.ts"/>
+		<testcase name="cria discursiva sem alternativas e com resposta esperada" time="0.000078" classname="test" file="/Users/camilamoi/Documents/enade-testes-funcionais/tests/unit/questoes-crud.test.ts"/>
+		<testcase name="assunto inexistente e 404" time="0.000084" classname="test" file="/Users/camilamoi/Documents/enade-testes-funcionais/tests/unit/questoes-crud.test.ts"/>
+		<testcase name="assunto de curso alheio e 403" time="0.000071" classname="test" file="/Users/camilamoi/Documents/enade-testes-funcionais/tests/unit/questoes-crud.test.ts"/>
+	</testsuite>
+	<testsuite name="editarQuestao" time="0.001221" disabled="0" errors="0" tests="10" failures="0" skipped="0" hostname="MacBook-Pro-de-Camila.local">
+		<testcase name="questao livre: troca enunciado, fonte e alternativas numa transacao" time="0.000336" classname="test" file="/Users/camilamoi/Documents/enade-testes-funcionais/tests/unit/questoes-crud.test.ts"/>
+		<testcase name="questao USADA em prova: 409 e nenhuma escrita" time="0.000101" classname="test" file="/Users/camilamoi/Documents/enade-testes-funcionais/tests/unit/questoes-crud.test.ts"/>
+		<testcase name="a mensagem do 409 pluraliza a contagem de provas e sugere a saida" time="0.000127" classname="test" file="/Users/camilamoi/Documents/enade-testes-funcionais/tests/unit/questoes-crud.test.ts"/>
+		<testcase name="com RESPOSTAS de aluno mas sem uso em prova tambem e 409" time="0.000069" classname="test" file="/Users/camilamoi/Documents/enade-testes-funcionais/tests/unit/questoes-crud.test.ts"/>
+		<testcase name="mover para assunto de curso alheio e 403" time="0.000076" classname="test" file="/Users/camilamoi/Documents/enade-testes-funcionais/tests/unit/questoes-crud.test.ts"/>
+		<testcase name="mover para assunto inexistente e 404" time="0.000073" classname="test" file="/Users/camilamoi/Documents/enade-testes-funcionais/tests/unit/questoes-crud.test.ts"/>
+		<testcase name="valor limite: multipla escolha com 3 alternativas e 400" time="0.000095" classname="test" file="/Users/camilamoi/Documents/enade-testes-funcionais/tests/unit/questoes-crud.test.ts"/>
+		<testcase name="multipla escolha sem informar a correta e 400" time="0.000082" classname="test" file="/Users/camilamoi/Documents/enade-testes-funcionais/tests/unit/questoes-crud.test.ts"/>
+		<testcase name="discursiva: edita a resposta esperada SEM abrir transacao de alternativas" time="0.000077" classname="test" file="/Users/camilamoi/Documents/enade-testes-funcionais/tests/unit/questoes-crud.test.ts"/>
+		<testcase name="discursiva com resposta esperada so de espacos e 400" time="0.000083" classname="test" file="/Users/camilamoi/Documents/enade-testes-funcionais/tests/unit/questoes-crud.test.ts"/>
+	</testsuite>
+	<testsuite name="excluirQuestao" time="0.000465" disabled="0" errors="0" tests="5" failures="0" skipped="0" hostname="MacBook-Pro-de-Camila.local">
+		<testcase name="questao livre: apaga a questao e as alternativas na mesma transacao" time="0.000132" classname="test" file="/Users/camilamoi/Documents/enade-testes-funcionais/tests/unit/questoes-crud.test.ts"/>
+		<testcase name="questao usada em prova: 409 e a questao continua no banco" time="0.000068" classname="test" file="/Users/camilamoi/Documents/enade-testes-funcionais/tests/unit/questoes-crud.test.ts"/>
+		<testcase name="a mensagem do 409 de exclusao pluraliza provas" time="0.000086" classname="test" file="/Users/camilamoi/Documents/enade-testes-funcionais/tests/unit/questoes-crud.test.ts"/>
+		<testcase name="questao com respostas de aluno tambem e 409" time="0.000062" classname="test" file="/Users/camilamoi/Documents/enade-testes-funcionais/tests/unit/questoes-crud.test.ts"/>
+		<testcase name="questao de curso alheio e 403" time="0.000062" classname="test" file="/Users/camilamoi/Documents/enade-testes-funcionais/tests/unit/questoes-crud.test.ts"/>
+	</testsuite>
+	<testsuite name="criarVersaoQuestao" time="0.000706" disabled="0" errors="0" tests="5" failures="0" skipped="0" hostname="MacBook-Pro-de-Camila.local">
+		<testcase name="clona conteudo e alternativas numa questao NOVA, sem tocar na original" time="0.000285" classname="test" file="/Users/camilamoi/Documents/enade-testes-funcionais/tests/unit/questoes-crud.test.ts"/>
+		<testcase name="o enunciado clonado ganha o sufixo (v2) para nao colidir com a regra de duplicata" time="0.000114" classname="test" file="/Users/camilamoi/Documents/enade-testes-funcionais/tests/unit/questoes-crud.test.ts"/>
+		<testcase name="clonar de novo avanca para (v3) em vez de empilhar (v2) (v2)" time="0.000118" classname="test" file="/Users/camilamoi/Documents/enade-testes-funcionais/tests/unit/questoes-crud.test.ts"/>
+		<testcase name="clonar discursiva copia a resposta esperada e nao inventa alternativas" time="0.000071" classname="test" file="/Users/camilamoi/Documents/enade-testes-funcionais/tests/unit/questoes-crud.test.ts"/>
+		<testcase name="clonar questao de curso alheio e 403" time="0.000066" classname="test" file="/Users/camilamoi/Documents/enade-testes-funcionais/tests/unit/questoes-crud.test.ts"/>
+	</testsuite>
+	<testsuite name="importarCSV · pre-condicoes de autoridade e de arquivo" time="0.006643" disabled="0" errors="0" tests="8" failures="0" skipped="0" hostname="MacBook-Pro-de-Camila.local">
+		<testcase name="assunto inexistente lanca ErroQuestao 404 e NAO abre transacao" time="0.004463" classname="test" file="/Users/camilamoi/Documents/enade-testes-funcionais/tests/unit/questoes-importar.test.ts"/>
+		<testcase name="assunto inexistente traz status 404 e mensagem propria" time="0.000235" classname="test" file="/Users/camilamoi/Documents/enade-testes-funcionais/tests/unit/questoes-importar.test.ts"/>
+		<testcase name="professor sem turma no curso do assunto recebe 403 e nada e gravado" time="0.000144" classname="test" file="/Users/camilamoi/Documents/enade-testes-funcionais/tests/unit/questoes-importar.test.ts"/>
+		<testcase name="a autoridade e consultada pelo curso DO ASSUNTO, nao por um curso qualquer" time="0.000501" classname="test" file="/Users/camilamoi/Documents/enade-testes-funcionais/tests/unit/questoes-importar.test.ts"/>
+		<testcase name="valor limite: arquivo vazio lanca 422" time="0.000112" classname="test" file="/Users/camilamoi/Documents/enade-testes-funcionais/tests/unit/questoes-importar.test.ts"/>
+		<testcase name="valor limite: so cabecalho lanca 422 com mensagem propria (nao '0 importadas')" time="0.000134" classname="test" file="/Users/camilamoi/Documents/enade-testes-funcionais/tests/unit/questoes-importar.test.ts"/>
+		<testcase name="cabecalho sem coluna obrigatoria lanca 422 listando o que faltou" time="0.000159" classname="test" file="/Users/camilamoi/Documents/enade-testes-funcionais/tests/unit/questoes-importar.test.ts"/>
+		<testcase name="cabecalho em ordem trocada e com caixa diferente e aceito" time="0.000202" classname="test" file="/Users/camilamoi/Documents/enade-testes-funcionais/tests/unit/questoes-importar.test.ts"/>
+	</testsuite>
+	<testsuite name="importarCSV · caminho feliz e contrato de gravacao" time="0.002729" disabled="0" errors="0" tests="10" failures="0" skipped="0" hostname="MacBook-Pro-de-Camila.local">
+		<testcase name="duas linhas validas gravam duas questoes numa UNICA transacao" time="0.000595" classname="test" file="/Users/camilamoi/Documents/enade-testes-funcionais/tests/unit/questoes-importar.test.ts"/>
+		<testcase name="a questao e gravada no assunto recebido, com as 4 alternativas na ordem 1 a 4" time="0.000194" classname="test" file="/Users/camilamoi/Documents/enade-testes-funcionais/tests/unit/questoes-importar.test.ts"/>
+		<testcase name="a coluna correta define exatamente UMA alternativa correta, na posicao certa" time="0.000162" classname="test" file="/Users/camilamoi/Documents/enade-testes-funcionais/tests/unit/questoes-importar.test.ts"/>
+		<testcase name="cada justificativa fica colada na sua alternativa" time="0.000775" classname="test" file="/Users/camilamoi/Documents/enade-testes-funcionais/tests/unit/questoes-importar.test.ts"/>
+		<testcase name="sem a coluna fonte, a questao e gravada com fonte null" time="0.000164" classname="test" file="/Users/camilamoi/Documents/enade-testes-funcionais/tests/unit/questoes-importar.test.ts"/>
+		<testcase name="coluna fonte vazia tambem vira null (vazio nao e fonte)" time="0.000122" classname="test" file="/Users/camilamoi/Documents/enade-testes-funcionais/tests/unit/questoes-importar.test.ts"/>
+		<testcase name="coluna fonte preenchida e gravada como veio" time="0.000122" classname="test" file="/Users/camilamoi/Documents/enade-testes-funcionais/tests/unit/questoes-importar.test.ts"/>
+		<testcase name="coluna assunto no CSV e ignorada, mas gera aviso ao professor" time="0.000106" classname="test" file="/Users/camilamoi/Documents/enade-testes-funcionais/tests/unit/questoes-importar.test.ts"/>
+		<testcase name="sem coluna assunto, o resultado nao traz aviso nenhum" time="0.000074" classname="test" file="/Users/camilamoi/Documents/enade-testes-funcionais/tests/unit/questoes-importar.test.ts"/>
+		<testcase name="entrada em BYTES windows-1252 e decodificada antes de gravar (acento intacto)" time="0.000235" classname="test" file="/Users/camilamoi/Documents/enade-testes-funcionais/tests/unit/questoes-importar.test.ts"/>
+	</testsuite>
+	<testsuite name="importarCSV · rejeicao de linha sem abortar o arquivo" time="0.001192" disabled="0" errors="0" tests="7" failures="0" skipped="0" hostname="MacBook-Pro-de-Camila.local">
+		<testcase name="linha invalida no meio e rejeitada e as validas entram" time="0.000225" classname="test" file="/Users/camilamoi/Documents/enade-testes-funcionais/tests/unit/questoes-importar.test.ts"/>
+		<testcase name="enunciado vazio: rejeitada com motivo proprio" time="0.000120" classname="test" file="/Users/camilamoi/Documents/enade-testes-funcionais/tests/unit/questoes-importar.test.ts"/>
+		<testcase name="alternativa vazia: o motivo aponta a LETRA da alternativa" time="0.000084" classname="test" file="/Users/camilamoi/Documents/enade-testes-funcionais/tests/unit/questoes-importar.test.ts"/>
+		<testcase name="coluna correta vazia e coluna correta invalida tem motivos DIFERENTES" time="0.000116" classname="test" file="/Users/camilamoi/Documents/enade-testes-funcionais/tests/unit/questoes-importar.test.ts"/>
+		<testcase name="justificativa vazia: o motivo aponta a LETRA da justificativa" time="0.000257" classname="test" file="/Users/camilamoi/Documents/enade-testes-funcionais/tests/unit/questoes-importar.test.ts"/>
+		<testcase name="linha em branco no meio do arquivo e IGNORADA, nao rejeitada" time="0.000161" classname="test" file="/Users/camilamoi/Documents/enade-testes-funcionais/tests/unit/questoes-importar.test.ts"/>
+		<testcase name="valor limite: arquivo so com linhas invalidas devolve 0 importadas sem transacao" time="0.000116" classname="test" file="/Users/camilamoi/Documents/enade-testes-funcionais/tests/unit/questoes-importar.test.ts"/>
+	</testsuite>
+	<testsuite name="importarCSV · duplicatas" time="0.000748" disabled="0" errors="0" tests="6" failures="0" skipped="0" hostname="MacBook-Pro-de-Camila.local">
+		<testcase name="enunciado que ja existe NO BANCO e rejeitado apontando o id da questao" time="0.000139" classname="test" file="/Users/camilamoi/Documents/enade-testes-funcionais/tests/unit/questoes-importar.test.ts"/>
+		<testcase name="a comparacao com o banco usa o enunciado NORMALIZADO (caixa e espacos nao escapam)" time="0.000091" classname="test" file="/Users/camilamoi/Documents/enade-testes-funcionais/tests/unit/questoes-importar.test.ts"/>
+		<testcase name="o indice de duplicatas e consultado SO no assunto do import" time="0.000103" classname="test" file="/Users/camilamoi/Documents/enade-testes-funcionais/tests/unit/questoes-importar.test.ts"/>
+		<testcase name="duplicata DENTRO do proprio arquivo aponta a linha, nao um id" time="0.000115" classname="test" file="/Users/camilamoi/Documents/enade-testes-funcionais/tests/unit/questoes-importar.test.ts"/>
+		<testcase name="linha rejeitada por OUTRO motivo nao entra no indice e nao bloqueia a linha seguinte" time="0.000114" classname="test" file="/Users/camilamoi/Documents/enade-testes-funcionais/tests/unit/questoes-importar.test.ts"/>
+		<testcase name="a duplicata contra o BANCO e checada antes da duplicata interna do arquivo" time="0.000099" classname="test" file="/Users/camilamoi/Documents/enade-testes-funcionais/tests/unit/questoes-importar.test.ts"/>
+	</testsuite>
+	<testsuite name="importarCSV · questao discursiva e coluna tipo" time="0.001129" disabled="0" errors="0" tests="8" failures="0" skipped="0" hostname="MacBook-Pro-de-Camila.local">
+		<testcase name="discursiva valida e gravada com tipo discursiva e SEM alternativas" time="0.000184" classname="test" file="/Users/camilamoi/Documents/enade-testes-funcionais/tests/unit/questoes-importar.test.ts"/>
+		<testcase name="discursiva SEM resposta_esperada preenchida e rejeitada" time="0.000116" classname="test" file="/Users/camilamoi/Documents/enade-testes-funcionais/tests/unit/questoes-importar.test.ts"/>
+		<testcase name="discursiva sem a COLUNA resposta_esperada no header tem motivo diferente" time="0.000119" classname="test" file="/Users/camilamoi/Documents/enade-testes-funcionais/tests/unit/questoes-importar.test.ts"/>
+		<testcase name="discursiva com alternativa preenchida e rejeitada (planilha meio preenchida)" time="0.000112" classname="test" file="/Users/camilamoi/Documents/enade-testes-funcionais/tests/unit/questoes-importar.test.ts"/>
+		<testcase name="discursiva com a coluna correta preenchida tambem e rejeitada" time="0.000108" classname="test" file="/Users/camilamoi/Documents/enade-testes-funcionais/tests/unit/questoes-importar.test.ts"/>
+		<testcase name="coluna tipo VAZIA cai em multipla escolha (compatibilidade com CSV antigo)" time="0.000122" classname="test" file="/Users/camilamoi/Documents/enade-testes-funcionais/tests/unit/questoes-importar.test.ts"/>
+		<testcase name="coluna tipo aceita caixa alta (MULTIPLA_ESCOLHA e DISCURSIVA)" time="0.000144" classname="test" file="/Users/camilamoi/Documents/enade-testes-funcionais/tests/unit/questoes-importar.test.ts"/>
+		<testcase name="tipo invalido rejeita a linha ecoando o valor recebido" time="0.000115" classname="test" file="/Users/camilamoi/Documents/enade-testes-funcionais/tests/unit/questoes-importar.test.ts"/>
+	</testsuite>
+	<testsuite name="importarCSV · coluna imagem" time="0.002783" disabled="0" errors="0" tests="6" failures="0" skipped="0" hostname="MacBook-Pro-de-Camila.local">
+		<testcase name="coluna imagem preenchida em CSV PURO rejeita a linha pedindo o .zip" time="0.000158" classname="test" file="/Users/camilamoi/Documents/enade-testes-funcionais/tests/unit/questoes-importar.test.ts"/>
+		<testcase name="coluna imagem VAZIA em CSV puro nao atrapalha: a linha entra normalmente" time="0.000104" classname="test" file="/Users/camilamoi/Documents/enade-testes-funcionais/tests/unit/questoes-importar.test.ts"/>
+		<testcase name="imagem referenciada que nao esta no pacote rejeita so aquela linha" time="0.000156" classname="test" file="/Users/camilamoi/Documents/enade-testes-funcionais/tests/unit/questoes-importar.test.ts"/>
+		<testcase name="imagem com formato invalido (lixo nos magic bytes) rejeita a linha" time="0.000195" classname="test" file="/Users/camilamoi/Documents/enade-testes-funcionais/tests/unit/questoes-importar.test.ts"/>
+		<testcase name="valor limite: imagem um byte ACIMA de 2MB e rejeitada" time="0.000182" classname="test" file="/Users/camilamoi/Documents/enade-testes-funcionais/tests/unit/questoes-importar.test.ts"/>
+		<testcase name="imagem do pacote que nenhuma linha referenciou vira aviso de orfa" time="0.001529" classname="test" file="/Users/camilamoi/Documents/enade-testes-funcionais/tests/unit/questoes-importar.test.ts"/>
+	</testsuite>
+	<testsuite name="importarPacoteZip" time="0.046481" disabled="0" errors="0" tests="12" failures="0" skipped="0" hostname="MacBook-Pro-de-Camila.local">
+		<testcase name="pacote bem formado importa as questoes do CSV interno" time="0.015882" classname="test" file="/Users/camilamoi/Documents/enade-testes-funcionais/tests/unit/questoes-importar.test.ts"/>
+		<testcase name="o CSV pode estar em subpasta dentro do pacote" time="0.000527" classname="test" file="/Users/camilamoi/Documents/enade-testes-funcionais/tests/unit/questoes-importar.test.ts"/>
+		<testcase name="a imagem e casada pelo NOME, ignorando a subpasta e a caixa" time="0.007776" classname="test" file="/Users/camilamoi/Documents/enade-testes-funcionais/tests/unit/questoes-importar.test.ts"/>
+		<testcase name="lixo do compactador do macOS e arquivo oculto sao ignorados" time="0.000594" classname="test" file="/Users/camilamoi/Documents/enade-testes-funcionais/tests/unit/questoes-importar.test.ts"/>
+		<testcase name="entrada de diretorio dentro do pacote e ignorada" time="0.000432" classname="test" file="/Users/camilamoi/Documents/enade-testes-funcionais/tests/unit/questoes-importar.test.ts"/>
+		<testcase name="pacote SEM nenhum .csv lanca 422" time="0.000347" classname="test" file="/Users/camilamoi/Documents/enade-testes-funcionais/tests/unit/questoes-importar.test.ts"/>
+		<testcase name="pacote com DOIS .csv lanca 422 (ambiguidade, nao escolhe sozinho)" time="0.000347" classname="test" file="/Users/camilamoi/Documents/enade-testes-funcionais/tests/unit/questoes-importar.test.ts"/>
+		<testcase name="entrada com '..' no caminho (zip slip) aborta o pacote com 422" time="0.000326" classname="test" file="/Users/camilamoi/Documents/enade-testes-funcionais/tests/unit/questoes-importar.test.ts"/>
+		<testcase name="entrada com caminho ABSOLUTO tambem aborta o pacote" time="0.000315" classname="test" file="/Users/camilamoi/Documents/enade-testes-funcionais/tests/unit/questoes-importar.test.ts"/>
+		<testcase name="bytes que nao formam um zip legivel lancam 422" time="0.000133" classname="test" file="/Users/camilamoi/Documents/enade-testes-funcionais/tests/unit/questoes-importar.test.ts"/>
+		<testcase name="valor limite: pacote um byte acima de 50MB lanca 413 antes de ser aberto" time="0.000087" classname="test" file="/Users/camilamoi/Documents/enade-testes-funcionais/tests/unit/questoes-importar.test.ts"/>
+		<testcase name="valor limite: pacote com uma entrada a mais que o maximo lanca 422" time="0.019455" classname="test" file="/Users/camilamoi/Documents/enade-testes-funcionais/tests/unit/questoes-importar.test.ts"/>
+	</testsuite>
+	<testsuite name="normalizarEnunciado" time="0.005103" disabled="0" errors="0" tests="7" failures="0" skipped="0" hostname="MacBook-Pro-de-Camila.local">
+		<testcase name="recorta espacos das pontas" time="0.003977" classname="test" file="/Users/camilamoi/Documents/enade-testes-funcionais/tests/unit/questoes-puras.test.ts"/>
+		<testcase name="rebaixa a caixa" time="0.000114" classname="test" file="/Users/camilamoi/Documents/enade-testes-funcionais/tests/unit/questoes-puras.test.ts"/>
+		<testcase name="colapsa qualquer sequencia de espaco em branco em um unico espaco" time="0.000063" classname="test" file="/Users/camilamoi/Documents/enade-testes-funcionais/tests/unit/questoes-puras.test.ts"/>
+		<testcase name="preserva acento e pontuacao (sao sinal de conteudo, nao ruido)" time="0.000048" classname="test" file="/Users/camilamoi/Documents/enade-testes-funcionais/tests/unit/questoes-puras.test.ts"/>
+		<testcase name="dois enunciados que so diferem em ruido produzem a MESMA chave" time="0.000065" classname="test" file="/Users/camilamoi/Documents/enade-testes-funcionais/tests/unit/questoes-puras.test.ts"/>
+		<testcase name="dois enunciados que diferem em acento produzem chaves DIFERENTES" time="0.000079" classname="test" file="/Users/camilamoi/Documents/enade-testes-funcionais/tests/unit/questoes-puras.test.ts"/>
+		<testcase name="valor limite: string vazia e string so de espacos viram string vazia" time="0.000055" classname="test" file="/Users/camilamoi/Documents/enade-testes-funcionais/tests/unit/questoes-puras.test.ts"/>
+	</testsuite>
+	<testsuite name="decodificarCSV" time="0.001754" disabled="0" errors="0" tests="10" failures="0" skipped="0" hostname="MacBook-Pro-de-Camila.local">
+		<testcase name="UTF-8 com BOM: detecta utf-8-bom e REMOVE o BOM do texto" time="0.000260" classname="test" file="/Users/camilamoi/Documents/enade-testes-funcionais/tests/unit/questoes-puras.test.ts"/>
+		<testcase name="UTF-8 sem BOM: detecta utf-8 e preserva a acentuacao" time="0.000104" classname="test" file="/Users/camilamoi/Documents/enade-testes-funcionais/tests/unit/questoes-puras.test.ts"/>
+		<testcase name="UTF-16 LE (BOM FF FE): detecta utf-16 e remove o BOM" time="0.000534" classname="test" file="/Users/camilamoi/Documents/enade-testes-funcionais/tests/unit/questoes-puras.test.ts"/>
+		<testcase name="UTF-16 BE (BOM FE FF): detecta utf-16 e remove o BOM" time="0.000108" classname="test" file="/Users/camilamoi/Documents/enade-testes-funcionais/tests/unit/questoes-puras.test.ts"/>
+		<testcase name="windows-1252 (Excel BR): cai no fallback e a acentuacao chega INTACTA" time="0.000148" classname="test" file="/Users/camilamoi/Documents/enade-testes-funcionais/tests/unit/questoes-puras.test.ts"/>
+		<testcase name="bytes que NAO sao UTF-8 valido caem em windows-1252, nunca em utf-8" time="0.000051" classname="test" file="/Users/camilamoi/Documents/enade-testes-funcionais/tests/unit/questoes-puras.test.ts"/>
+		<testcase name="valor limite: zero bytes contam como UTF-8 valido e devolvem texto vazio" time="0.000042" classname="test" file="/Users/camilamoi/Documents/enade-testes-funcionais/tests/unit/questoes-puras.test.ts"/>
+		<testcase name="valor limite: BOM UTF-8 truncado (2 dos 3 bytes) nao e tratado como BOM" time="0.000044" classname="test" file="/Users/camilamoi/Documents/enade-testes-funcionais/tests/unit/questoes-puras.test.ts"/>
+		<testcase name="valor limite: 1 byte 0xFF sozinho nao e BOM UTF-16 e cai em windows-1252" time="0.000040" classname="test" file="/Users/camilamoi/Documents/enade-testes-funcionais/tests/unit/questoes-puras.test.ts"/>
+		<testcase name="UTF-8 multibyte de 4 bytes (fora do BMP) continua sendo detectado como utf-8" time="0.000044" classname="test" file="/Users/camilamoi/Documents/enade-testes-funcionais/tests/unit/questoes-puras.test.ts"/>
+	</testsuite>
+	<testsuite name="parsearCSV · deteccao de separador" time="0.000874" disabled="0" errors="0" tests="7" failures="0" skipped="0" hostname="MacBook-Pro-de-Camila.local">
+		<testcase name="virgula: header com virgulas produz colunas separadas por virgula" time="0.000514" classname="test" file="/Users/camilamoi/Documents/enade-testes-funcionais/tests/unit/questoes-puras.test.ts"/>
+		<testcase name="ponto-e-virgula: header com mais ';' que ',' troca o separador" time="0.000062" classname="test" file="/Users/camilamoi/Documents/enade-testes-funcionais/tests/unit/questoes-puras.test.ts"/>
+		<testcase name="valor limite: empate (1 virgula e 1 ponto-e-virgula) assume VIRGULA" time="0.000041" classname="test" file="/Users/camilamoi/Documents/enade-testes-funcionais/tests/unit/questoes-puras.test.ts"/>
+		<testcase name="valor limite: um ';' a mais que as virgulas ja vira ponto-e-virgula" time="0.000043" classname="test" file="/Users/camilamoi/Documents/enade-testes-funcionais/tests/unit/questoes-puras.test.ts"/>
+		<testcase name="valor limite: nenhum separador no header assume virgula" time="0.000045" classname="test" file="/Users/camilamoi/Documents/enade-testes-funcionais/tests/unit/questoes-puras.test.ts"/>
+		<testcase name="separador dentro de aspas NO HEADER nao conta para a deteccao" time="0.000036" classname="test" file="/Users/camilamoi/Documents/enade-testes-funcionais/tests/unit/questoes-puras.test.ts"/>
+		<testcase name="o separador e decidido pelo header e vale para o arquivo inteiro" time="0.000032" classname="test" file="/Users/camilamoi/Documents/enade-testes-funcionais/tests/unit/questoes-puras.test.ts"/>
+	</testsuite>
+	<testsuite name="parsearCSV · aspas e caracteres especiais" time="0.000356" disabled="0" errors="0" tests="6" failures="0" skipped="0" hostname="MacBook-Pro-de-Camila.local">
+		<testcase name="campo entre aspas guarda o SEPARADOR sem quebrar a coluna" time="0.000070" classname="test" file="/Users/camilamoi/Documents/enade-testes-funcionais/tests/unit/questoes-puras.test.ts"/>
+		<testcase name="aspa escapada (&amp;quot;&amp;quot;) vira uma aspa literal e nao encerra o campo" time="0.000053" classname="test" file="/Users/camilamoi/Documents/enade-testes-funcionais/tests/unit/questoes-puras.test.ts"/>
+		<testcase name="campo que e SO uma aspa escapada" time="0.000035" classname="test" file="/Users/camilamoi/Documents/enade-testes-funcionais/tests/unit/questoes-puras.test.ts"/>
+		<testcase name="campo MULTILINHA entre aspas: a quebra interna nao cria linha nova" time="0.000034" classname="test" file="/Users/camilamoi/Documents/enade-testes-funcionais/tests/unit/questoes-puras.test.ts"/>
+		<testcase name="campo multilinha com CRLF interno preserva os dois caracteres" time="0.000051" classname="test" file="/Users/camilamoi/Documents/enade-testes-funcionais/tests/unit/questoes-puras.test.ts"/>
+		<testcase name="campo vazio entre aspas e campo vazio sem aspas produzem o mesmo resultado" time="0.000034" classname="test" file="/Users/camilamoi/Documents/enade-testes-funcionais/tests/unit/questoes-puras.test.ts"/>
+	</testsuite>
+	<testsuite name="parsearCSV · quebras de linha e formato do arquivo" time="0.002185" disabled="0" errors="0" tests="10" failures="0" skipped="0" hostname="MacBook-Pro-de-Camila.local">
+		<testcase name="CRLF (padrao do Excel no Windows) e tratado como UMA quebra" time="0.001699" classname="test" file="/Users/camilamoi/Documents/enade-testes-funcionais/tests/unit/questoes-puras.test.ts"/>
+		<testcase name="LF puro (padrao Unix) produz exatamente o mesmo resultado que CRLF" time="0.000069" classname="test" file="/Users/camilamoi/Documents/enade-testes-funcionais/tests/unit/questoes-puras.test.ts"/>
+		<testcase name="CR sozinho (Mac classico) tambem quebra a linha" time="0.000039" classname="test" file="/Users/camilamoi/Documents/enade-testes-funcionais/tests/unit/questoes-puras.test.ts"/>
+		<testcase name="BOM UTF-8 que sobrou no texto e removido antes de ler o header" time="0.000045" classname="test" file="/Users/camilamoi/Documents/enade-testes-funcionais/tests/unit/questoes-puras.test.ts"/>
+		<testcase name="quebra de linha no fim do arquivo NAO cria uma linha fantasma" time="0.000032" classname="test" file="/Users/camilamoi/Documents/enade-testes-funcionais/tests/unit/questoes-puras.test.ts"/>
+		<testcase name="ultima linha sem quebra final e mesmo assim fechada" time="0.000031" classname="test" file="/Users/camilamoi/Documents/enade-testes-funcionais/tests/unit/questoes-puras.test.ts"/>
+		<testcase name="linha em branco NO MEIO do arquivo vira uma linha de um campo vazio" time="0.000035" classname="test" file="/Users/camilamoi/Documents/enade-testes-funcionais/tests/unit/questoes-puras.test.ts"/>
+		<testcase name="valor limite: texto vazio devolve lista vazia (nenhuma linha)" time="0.000028" classname="test" file="/Users/camilamoi/Documents/enade-testes-funcionais/tests/unit/questoes-puras.test.ts"/>
+		<testcase name="valor limite: so cabecalho devolve exatamente uma linha" time="0.000036" classname="test" file="/Users/camilamoi/Documents/enade-testes-funcionais/tests/unit/questoes-puras.test.ts"/>
+		<testcase name="linhas com numero de colunas diferente do header sao preservadas como vieram" time="0.000044" classname="test" file="/Users/camilamoi/Documents/enade-testes-funcionais/tests/unit/questoes-puras.test.ts"/>
+	</testsuite>
+	<testsuite name="ehZipPorMagicBytes" time="0.000266" disabled="0" errors="0" tests="5" failures="0" skipped="0" hostname="MacBook-Pro-de-Camila.local">
+		<testcase name="reconhece a assinatura PK\x03\x04" time="0.000068" classname="test" file="/Users/camilamoi/Documents/enade-testes-funcionais/tests/unit/questoes-puras.test.ts"/>
+		<testcase name="rejeita um CSV de texto comum" time="0.000032" classname="test" file="/Users/camilamoi/Documents/enade-testes-funcionais/tests/unit/questoes-puras.test.ts"/>
+		<testcase name="rejeita 'PK' seguido de bytes errados (zip vazio PK\x05\x06)" time="0.000032" classname="test" file="/Users/camilamoi/Documents/enade-testes-funcionais/tests/unit/questoes-puras.test.ts"/>
+		<testcase name="valor limite: 3 bytes nunca sao zip, 4 bytes exatos ja sao" time="0.000032" classname="test" file="/Users/camilamoi/Documents/enade-testes-funcionais/tests/unit/questoes-puras.test.ts"/>
+		<testcase name="valor limite: zero bytes nao e zip" time="0.000023" classname="test" file="/Users/camilamoi/Documents/enade-testes-funcionais/tests/unit/questoes-puras.test.ts"/>
+	</testsuite>
+	<testsuite name="detectarFormatoImagem" time="0.000523" disabled="0" errors="0" tests="10" failures="0" skipped="0" hostname="MacBook-Pro-de-Camila.local">
+		<testcase name="JPEG (FF D8 FF) devolve image/jpeg com extensao jpg" time="0.000130" classname="test" file="/Users/camilamoi/Documents/enade-testes-funcionais/tests/unit/questoes-puras.test.ts"/>
+		<testcase name="PNG (89 50 4E 47 0D 0A 1A 0A) devolve image/png com extensao png" time="0.000032" classname="test" file="/Users/camilamoi/Documents/enade-testes-funcionais/tests/unit/questoes-puras.test.ts"/>
+		<testcase name="WebP (RIFF....WEBP) devolve image/webp com extensao webp" time="0.000034" classname="test" file="/Users/camilamoi/Documents/enade-testes-funcionais/tests/unit/questoes-puras.test.ts"/>
+		<testcase name="lixo generico devolve null" time="0.000027" classname="test" file="/Users/camilamoi/Documents/enade-testes-funcionais/tests/unit/questoes-puras.test.ts"/>
+		<testcase name="um .zip disfarcado de imagem devolve null" time="0.000030" classname="test" file="/Users/camilamoi/Documents/enade-testes-funcionais/tests/unit/questoes-puras.test.ts"/>
+		<testcase name="valor limite JPEG: 2 bytes (FF D8) ainda nao bastam" time="0.000034" classname="test" file="/Users/camilamoi/Documents/enade-testes-funcionais/tests/unit/questoes-puras.test.ts"/>
+		<testcase name="valor limite PNG: 7 dos 8 bytes da assinatura reprovam" time="0.000031" classname="test" file="/Users/camilamoi/Documents/enade-testes-funcionais/tests/unit/questoes-puras.test.ts"/>
+		<testcase name="valor limite WebP: 11 bytes reprovam, 12 aprovam" time="0.000036" classname="test" file="/Users/camilamoi/Documents/enade-testes-funcionais/tests/unit/questoes-puras.test.ts"/>
+		<testcase name="RIFF sem a marca WEBP (ex: um .wav) devolve null" time="0.000038" classname="test" file="/Users/camilamoi/Documents/enade-testes-funcionais/tests/unit/questoes-puras.test.ts"/>
+		<testcase name="valor limite: zero bytes devolve null" time="0.000023" classname="test" file="/Users/camilamoi/Documents/enade-testes-funcionais/tests/unit/questoes-puras.test.ts"/>
+	</testsuite>
+	<testsuite name="gerarTemplateCSV" time="0.001251" disabled="0" errors="0" tests="8" failures="0" skipped="0" hostname="MacBook-Pro-de-Camila.local">
+		<testcase name="comeca com BOM UTF-8 e usa CRLF (para o Excel BR abrir certo)" time="0.000146" classname="test" file="/Users/camilamoi/Documents/enade-testes-funcionais/tests/unit/questoes-puras.test.ts"/>
+		<testcase name="o cabecalho traz exatamente as colunas do contrato, na ordem canonica" time="0.000101" classname="test" file="/Users/camilamoi/Documents/enade-testes-funcionais/tests/unit/questoes-puras.test.ts"/>
+		<testcase name="traz uma linha de exemplo de CADA tipo de questao" time="0.000162" classname="test" file="/Users/camilamoi/Documents/enade-testes-funcionais/tests/unit/questoes-puras.test.ts"/>
+		<testcase name="round-trip: toda linha do template volta do parser com 14 campos" time="0.000156" classname="test" file="/Users/camilamoi/Documents/enade-testes-funcionais/tests/unit/questoes-puras.test.ts"/>
+		<testcase name="o exemplo de multipla escolha preenche alternativas, correta e justificativas" time="0.000201" classname="test" file="/Users/camilamoi/Documents/enade-testes-funcionais/tests/unit/questoes-puras.test.ts"/>
+		<testcase name="o exemplo discursivo deixa alternativas e correta VAZIAS e preenche resposta_esperada" time="0.000154" classname="test" file="/Users/camilamoi/Documents/enade-testes-funcionais/tests/unit/questoes-puras.test.ts"/>
+		<testcase name="a coluna imagem vem vazia nos dois exemplos (o template e importavel como CSV puro)" time="0.000101" classname="test" file="/Users/camilamoi/Documents/enade-testes-funcionais/tests/unit/questoes-puras.test.ts"/>
+		<testcase name="o escape de aspa e o de virgula sobrevivem ao round-trip com o conteudo original" time="0.000108" classname="test" file="/Users/camilamoi/Documents/enade-testes-funcionais/tests/unit/questoes-puras.test.ts"/>
+	</testsuite>
+	<testsuite name="gerarTokenRecuperacao" time="0.001688" disabled="0" errors="0" tests="3" failures="0" skipped="0" hostname="MacBook-Pro-de-Camila.local">
+		<testcase name="produz token em base64url, sem padding" time="0.000810" classname="test" file="/Users/camilamoi/Documents/enade-testes-funcionais/tests/unit/recuperacao.test.ts"/>
+		<testcase name="valor limite: tem ao menos 43 caracteres (32 bytes de entropia)" time="0.000116" classname="test" file="/Users/camilamoi/Documents/enade-testes-funcionais/tests/unit/recuperacao.test.ts"/>
+		<testcase name="duas geracoes seguidas nunca colidem" time="0.000224" classname="test" file="/Users/camilamoi/Documents/enade-testes-funcionais/tests/unit/recuperacao.test.ts"/>
+	</testsuite>
+	<testsuite name="hashToken" time="0.001101" disabled="0" errors="0" tests="5" failures="0" skipped="0" hostname="MacBook-Pro-de-Camila.local">
+		<testcase name="devolve sha256 em hex (64 caracteres)" time="0.000709" classname="test" file="/Users/camilamoi/Documents/enade-testes-funcionais/tests/unit/recuperacao.test.ts"/>
+		<testcase name="e deterministico: a mesma entrada da o mesmo hash" time="0.000060" classname="test" file="/Users/camilamoi/Documents/enade-testes-funcionais/tests/unit/recuperacao.test.ts"/>
+		<testcase name="entradas diferentes dao hashes diferentes" time="0.000060" classname="test" file="/Users/camilamoi/Documents/enade-testes-funcionais/tests/unit/recuperacao.test.ts"/>
+		<testcase name="o hash NUNCA e igual ao token cru" time="0.000048" classname="test" file="/Users/camilamoi/Documents/enade-testes-funcionais/tests/unit/recuperacao.test.ts"/>
+		<testcase name="valor limite: string vazia tambem hasheia (nao lanca)" time="0.000075" classname="test" file="/Users/camilamoi/Documents/enade-testes-funcionais/tests/unit/recuperacao.test.ts"/>
+	</testsuite>
+	<testsuite name="tokenExpirado" time="0.000277" disabled="0" errors="0" tests="3" failures="0" skipped="0" hostname="MacBook-Pro-de-Camila.local">
+		<testcase name="antes do vencimento, nao esta expirado" time="0.000080" classname="test" file="/Users/camilamoi/Documents/enade-testes-funcionais/tests/unit/recuperacao.test.ts"/>
+		<testcase name="depois do vencimento, esta expirado" time="0.000063" classname="test" file="/Users/camilamoi/Documents/enade-testes-funcionais/tests/unit/recuperacao.test.ts"/>
+		<testcase name="valor limite: no instante exato do vencimento o token ainda e valido" time="0.000043" classname="test" file="/Users/camilamoi/Documents/enade-testes-funcionais/tests/unit/recuperacao.test.ts"/>
+	</testsuite>
+	<testsuite name="solicitarRecuperacao" time="0.001301" disabled="0" errors="0" tests="9" failures="0" skipped="0" hostname="MacBook-Pro-de-Camila.local">
+		<testcase name="conta INEXISTENTE: responde ok sem enviar email nem salvar token" time="0.000551" classname="test" file="/Users/camilamoi/Documents/enade-testes-funcionais/tests/unit/recuperacao.test.ts"/>
+		<testcase name="conta EXISTENTE: responde exatamente o mesmo ok (anti-enumeracao)" time="0.000121" classname="test" file="/Users/camilamoi/Documents/enade-testes-funcionais/tests/unit/recuperacao.test.ts"/>
+		<testcase name="conta existente: salva o HASH do token, nunca o valor cru" time="0.000063" classname="test" file="/Users/camilamoi/Documents/enade-testes-funcionais/tests/unit/recuperacao.test.ts"/>
+		<testcase name="conta existente: a expiracao e exatamente VALIDADE_MIN minutos a frente" time="0.000185" classname="test" file="/Users/camilamoi/Documents/enade-testes-funcionais/tests/unit/recuperacao.test.ts"/>
+		<testcase name="conta existente: invalida os tokens anteriores do MESMO usuario" time="0.000059" classname="test" file="/Users/camilamoi/Documents/enade-testes-funcionais/tests/unit/recuperacao.test.ts"/>
+		<testcase name="conta existente: envia UM email, para o endereco do usuario" time="0.000048" classname="test" file="/Users/camilamoi/Documents/enade-testes-funcionais/tests/unit/recuperacao.test.ts"/>
+		<testcase name="o email leva o link com o token CRU (e o link aponta para o appUrl configurado)" time="0.000050" classname="test" file="/Users/camilamoi/Documents/enade-testes-funcionais/tests/unit/recuperacao.test.ts"/>
+		<testcase name="o email informa a validade em minutos" time="0.000049" classname="test" file="/Users/camilamoi/Documents/enade-testes-funcionais/tests/unit/recuperacao.test.ts"/>
+		<testcase name="token com caractere especial de URL e escapado no link" time="0.000058" classname="test" file="/Users/camilamoi/Documents/enade-testes-funcionais/tests/unit/recuperacao.test.ts"/>
+	</testsuite>
+	<testsuite name="redefinirSenha" time="0.001121" disabled="0" errors="0" tests="11" failures="0" skipped="0" hostname="MacBook-Pro-de-Camila.local">
+		<testcase name="token valido: grava a senha HASHEADA do usuario dono do token" time="0.000193" classname="test" file="/Users/camilamoi/Documents/enade-testes-funcionais/tests/unit/recuperacao.test.ts"/>
+		<testcase name="token valido: marca o token como usado no instante corrente (single use)" time="0.000054" classname="test" file="/Users/camilamoi/Documents/enade-testes-funcionais/tests/unit/recuperacao.test.ts"/>
+		<testcase name="token valido: invalida os OUTROS tokens do usuario, poupando o que acabou de usar" time="0.000051" classname="test" file="/Users/camilamoi/Documents/enade-testes-funcionais/tests/unit/recuperacao.test.ts"/>
+		<testcase name="a busca no banco e feita pelo HASH do token, nunca pelo valor cru" time="0.000053" classname="test" file="/Users/camilamoi/Documents/enade-testes-funcionais/tests/unit/recuperacao.test.ts"/>
+		<testcase name="token inexistente: 400 e NENHUMA escrita" time="0.000251" classname="test" file="/Users/camilamoi/Documents/enade-testes-funcionais/tests/unit/recuperacao.test.ts"/>
+		<testcase name="token ja usado: 400 e nenhuma escrita" time="0.000073" classname="test" file="/Users/camilamoi/Documents/enade-testes-funcionais/tests/unit/recuperacao.test.ts"/>
+		<testcase name="token expirado: 400 com mensagem PROPRIA de expiracao" time="0.000088" classname="test" file="/Users/camilamoi/Documents/enade-testes-funcionais/tests/unit/recuperacao.test.ts"/>
+		<testcase name="token inexistente e token usado devolvem a MESMA mensagem (nao vaza qual foi)" time="0.000072" classname="test" file="/Users/camilamoi/Documents/enade-testes-funcionais/tests/unit/recuperacao.test.ts"/>
+		<testcase name="valor limite: token que expira no instante EXATO de agora ainda e aceito" time="0.000058" classname="test" file="/Users/camilamoi/Documents/enade-testes-funcionais/tests/unit/recuperacao.test.ts"/>
+		<testcase name="valor limite: um milissegundo depois do vencimento ja e rejeitado" time="0.000055" classname="test" file="/Users/camilamoi/Documents/enade-testes-funcionais/tests/unit/recuperacao.test.ts"/>
+		<testcase name="a senha crua nunca chega ao repositorio: so o hash passa adiante" time="0.000053" classname="test" file="/Users/camilamoi/Documents/enade-testes-funcionais/tests/unit/recuperacao.test.ts"/>
+	</testsuite>
+	<testsuite name="senhaSeed" time="0.003552" disabled="0" errors="0" tests="6" failures="0" skipped="0" hostname="MacBook-Pro-de-Camila.local">
+		<testcase name="usa SEED_PASSWORD quando a variavel esta definida" time="0.001827" classname="test" file="/Users/camilamoi/Documents/enade-testes-funcionais/tests/unit/senha-seed.test.ts"/>
+		<testcase name="cai no default de desenvolvimento quando a variavel esta ausente" time="0.000165" classname="test" file="/Users/camilamoi/Documents/enade-testes-funcionais/tests/unit/senha-seed.test.ts"/>
+		<testcase name="outras variaveis de ambiente nao interferem" time="0.000117" classname="test" file="/Users/camilamoi/Documents/enade-testes-funcionais/tests/unit/senha-seed.test.ts"/>
+		<testcase name="valor limite: SEED_PASSWORD vazia e aceita como senha (comportamento atual do `??`)" time="0.000115" classname="test" file="/Users/camilamoi/Documents/enade-testes-funcionais/tests/unit/senha-seed.test.ts"/>
+		<testcase name="valor limite: SEED_PASSWORD explicitamente undefined cai no default" time="0.000204" classname="test" file="/Users/camilamoi/Documents/enade-testes-funcionais/tests/unit/senha-seed.test.ts"/>
+		<testcase name="o default exportado e o mesmo valor que a funcao devolve (sem string duplicada)" time="0.000093" classname="test" file="/Users/camilamoi/Documents/enade-testes-funcionais/tests/unit/senha-seed.test.ts"/>
+	</testsuite>
+	<testsuite name="cx" time="0.001158" disabled="0" errors="0" tests="5" failures="0" skipped="0" hostname="MacBook-Pro-de-Camila.local">
+		<testcase name="junta as classes com um espaco" time="0.000386" classname="test" file="/Users/camilamoi/Documents/enade-testes-funcionais/tests/unit/utils.test.ts"/>
+		<testcase name="descarta false, null, undefined e string vazia" time="0.000070" classname="test" file="/Users/camilamoi/Documents/enade-testes-funcionais/tests/unit/utils.test.ts"/>
+		<testcase name="condicional desligada nao deixa espaco sobrando" time="0.000047" classname="test" file="/Users/camilamoi/Documents/enade-testes-funcionais/tests/unit/utils.test.ts"/>
+		<testcase name="valor limite: sem argumento nenhum devolve string vazia" time="0.000039" classname="test" file="/Users/camilamoi/Documents/enade-testes-funcionais/tests/unit/utils.test.ts"/>
+		<testcase name="valor limite: so valores falsy devolve string vazia" time="0.000045" classname="test" file="/Users/camilamoi/Documents/enade-testes-funcionais/tests/unit/utils.test.ts"/>
+	</testsuite>
+	<testsuite name="formatarTamanho" time="0.001444" disabled="0" errors="0" tests="8" failures="0" skipped="0" hostname="MacBook-Pro-de-Camila.local">
+		<testcase name="valor limite: zero e negativo devolvem 0 KB" time="0.000111" classname="test" file="/Users/camilamoi/Documents/enade-testes-funcionais/tests/unit/utils.test.ts"/>
+		<testcase name="valor limite: 1 byte nunca arredonda para baixo ate 0 KB" time="0.000043" classname="test" file="/Users/camilamoi/Documents/enade-testes-funcionais/tests/unit/utils.test.ts"/>
+		<testcase name="valor limite: 1023 bytes e 1024 bytes exibem 1 KB" time="0.000049" classname="test" file="/Users/camilamoi/Documents/enade-testes-funcionais/tests/unit/utils.test.ts"/>
+		<testcase name="abaixo de 1 MB, a unidade e KB" time="0.000052" classname="test" file="/Users/camilamoi/Documents/enade-testes-funcionais/tests/unit/utils.test.ts"/>
+		<testcase name="valor limite: 1 MB exato vira 1,0 MB (virgula decimal do pt-BR)" time="0.000073" classname="test" file="/Users/camilamoi/Documents/enade-testes-funcionais/tests/unit/utils.test.ts"/>
+		<testcase name="valor limite: um byte abaixo de 1 MB continua em KB" time="0.000047" classname="test" file="/Users/camilamoi/Documents/enade-testes-funcionais/tests/unit/utils.test.ts"/>
+		<testcase name="acima de 1 MB usa uma casa decimal, com virgula" time="0.000228" classname="test" file="/Users/camilamoi/Documents/enade-testes-funcionais/tests/unit/utils.test.ts"/>
+		<testcase name="NaN e Infinity devolvem 0 KB em vez de lixo na tela" time="0.000122" classname="test" file="/Users/camilamoi/Documents/enade-testes-funcionais/tests/unit/utils.test.ts"/>
+	</testsuite>
+	<testsuite name="formatarData" time="0.035935" disabled="0" errors="0" tests="3" failures="0" skipped="0" hostname="MacBook-Pro-de-Camila.local">
+		<testcase name="mostra o dia local no formato dd/mm/aaaa" time="0.035529" classname="test" file="/Users/camilamoi/Documents/enade-testes-funcionais/tests/unit/utils.test.ts"/>
+		<testcase name="dia e mes de um digito saem com zero a esquerda" time="0.000132" classname="test" file="/Users/camilamoi/Documents/enade-testes-funcionais/tests/unit/utils.test.ts"/>
+		<testcase name="a saida sempre tem o formato dd/mm/aaaa" time="0.000154" classname="test" file="/Users/camilamoi/Documents/enade-testes-funcionais/tests/unit/utils.test.ts"/>
+	</testsuite>
+	<testsuite name="formatarDataHora" time="0.000373" disabled="0" errors="0" tests="3" failures="0" skipped="0" hostname="MacBook-Pro-de-Camila.local">
+		<testcase name="mostra data e hora LOCAIS, nao as componentes UTC" time="0.000171" classname="test" file="/Users/camilamoi/Documents/enade-testes-funcionais/tests/unit/utils.test.ts"/>
+		<testcase name="meia-noite local aparece como 00:00 e nao como 24:00" time="0.000070" classname="test" file="/Users/camilamoi/Documents/enade-testes-funcionais/tests/unit/utils.test.ts"/>
+		<testcase name="a saida tem o formato dd/mm/aaaa hh:mm" time="0.000086" classname="test" file="/Users/camilamoi/Documents/enade-testes-funcionais/tests/unit/utils.test.ts"/>
+	</testsuite>
+	<testsuite name="isoParaDatetimeLocal" time="0.000375" disabled="0" errors="0" tests="6" failures="0" skipped="0" hostname="MacBook-Pro-de-Camila.local">
+		<testcase name="converte o instante para as componentes LOCAIS no formato do input" time="0.000083" classname="test" file="/Users/camilamoi/Documents/enade-testes-funcionais/tests/unit/utils.test.ts"/>
+		<testcase name="preenche com zero a esquerda mes, dia, hora e minuto" time="0.000032" classname="test" file="/Users/camilamoi/Documents/enade-testes-funcionais/tests/unit/utils.test.ts"/>
+		<testcase name="round trip: ISO -> datetime-local -> Date local devolve o mesmo minuto" time="0.000046" classname="test" file="/Users/camilamoi/Documents/enade-testes-funcionais/tests/unit/utils.test.ts"/>
+		<testcase name="a saida nunca carrega fuso nem segundos (o input nao aceita)" time="0.000045" classname="test" file="/Users/camilamoi/Documents/enade-testes-funcionais/tests/unit/utils.test.ts"/>
+		<testcase name="valor limite: ISO invalido devolve string vazia em vez de 'NaN-NaN-NaN'" time="0.000035" classname="test" file="/Users/camilamoi/Documents/enade-testes-funcionais/tests/unit/utils.test.ts"/>
+		<testcase name="a hora local difere da hora UTC sempre que o processo nao roda em UTC" time="0.000061" classname="test" file="/Users/camilamoi/Documents/enade-testes-funcionais/tests/unit/utils.test.ts"/>
+	</testsuite>
+	<!-- tests 269 -->
+	<!-- suites 40 -->
+	<!-- pass 269 -->
+	<!-- fail 0 -->
+	<!-- cancelled 0 -->
+	<!-- skipped 0 -->
+	<!-- todo 0 -->
+	<!-- duration_ms 366.662583 -->
+</testsuites>

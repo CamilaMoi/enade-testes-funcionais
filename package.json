@@ -11,7 +11,10 @@
     "start:e2e": "NEXT_DIST_DIR=.next-e2e next start",
     "test:e2e": "playwright test",
     "test:unit": "tsx --test \"tests/unit/**/*.test.ts\"",
-    "test:unit:cobertura": "tsx --test --experimental-test-coverage --test-coverage-exclude=\"tests/**\" --test-coverage-exclude=\"src/server/storage/**\" \"tests/unit/**/*.test.ts\""
+    "test:unit:cobertura": "tsx --test --experimental-test-coverage --test-coverage-exclude=\"tests/**\" --test-coverage-exclude=\"src/server/storage/**\" \"tests/unit/**/*.test.ts\"",
+    "app:testes": "STORAGE_DRIVER=local E2E_DEBUG_EMAIL=1 npm run start:e2e -- -p 3100",
+    "test:ui": "playwright test -c playwright.ui.config.ts",
+    "test:api": "tests/api/.venv/bin/pytest tests/api -v --junitxml=evidencias/api/junit.xml --html=evidencias/api/relatorio.html --self-contained-html"
   },
   "dependencies": {
     "@aws-sdk/client-s3": "^3.1131.0",

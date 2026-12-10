@@ -13,3 +13,6 @@ gitleaks-report.json
 .venv/
 __pycache__/
 .pytest_cache/
+
+# evidências de execução são versionadas de propósito
+!evidencias/**/*.log

@@ -1,0 +1,3 @@
+enunciado,alternativa_a,alternativa_b,alternativa_c,alternativa_d,correta,justificativa_a,justificativa_b,justificativa_c,justificativa_d
+Qual a complexidade da busca binária?,O(1),O(log n),O(n),O(n log n),B,Não é constante,Divide ao meio,Seria busca linear,Seria ordenação
+O que a notação O grande descreve?,Tempo exato,Limite assintótico,Só memória,Número de linhas,B,Não é exato,Descreve crescimento,Não só memória,Não conta linhas

@@ -1,57 +1,41 @@
-# ENADE Classroom
+# Testes funcionais automatizados · ENADE Classroom
 
-[![CI](https://github.com/CamilaMoi/enade-classroom/actions/workflows/ci.yml/badge.svg)](https://github.com/CamilaMoi/enade-classroom/actions/workflows/ci.yml)
+Entrega Única (2+3) · Tópicos Especiais em Computação II, Verificação, Validação e Testes (ESTCMP069) · UEA/EST · 2026/02
+Camila Vasconcelos Moi · 2215080002 · mesma equipe e mesmo sistema da Entrega 1
 
-Plataforma web tipo "classroom do ENADE" para a unidade de Tecnologia. Professores importam questoes por CSV, montam provas estilo ENADE cronometradas, alunos respondem dentro do prazo e o professor acompanha o desempenho por assunto em dashboard.
+Sistema testado: ENADE Classroom (Next.js 14 + Prisma + PostgreSQL), o mesmo da Entrega 1. Este repositório é uma cópia do app com as suítes de teste da entrega.
 
-## Stack
+## Pré-requisitos
 
-- Next.js 14 (App Router) · TypeScript
-- Prisma 6 · PostgreSQL
-- Runner de testes nativo do Node (`node:test`) via tsx · testes de unidade
-- Playwright (testes e2e)
-- Tailwind CSS
-- Deploy self-host via Docker Compose
+- Node.js 22 ou superior, com npm
+- Python 3.10 ou superior
+- Docker (sobe o PostgreSQL na porta 5434)
+- Portas livres: 5434 (banco) e 3100 (app)
 
-## Rodar em desenvolvimento
-
-```bash
-# sobe o Postgres local (porta 5433)
-docker compose up -d
-
-# copie o .env e preencha (JWT_SECRET, DATABASE_URL etc.)
-cp .env.example .env
-
-npm install
-npx prisma migrate deploy
-npx tsx prisma/seed.ts
-npm run dev
-```
-
-App em [http://localhost:3000](http://localhost:3000).
-
-## Testes
-
-Duas suites separadas, com custos bem diferentes.
-
-### Unidade (`tests/unit/`)
-
-Puros e rapidos: nao sobem servidor, nao abrem conexao com o banco e nao tocam disco. O banco
-e substituido por dubles de teste (ver `tests/unit/_duble-prisma.ts` e
-`tests/unit/_duble-banco-crud.ts`). Rodam no runner nativo do Node, executado por tsx.
+## Instalação (um comando)
 
 ```bash
-npm run test:unit             # suite de unidade
-npm run test:unit:cobertura   # a mesma suite com relatorio de cobertura
+./scripts/preparar-ambiente.sh
 ```
 
-### Ponta a ponta (`tests/e2e/`)
+O script sobe o Postgres, cria o `.env` a partir de `.env.testes` (valores só de teste), instala as dependências, aplica as migrations, roda o seed e faz o build do app.
+
+## Executar
+
+Num terminal, deixe o app rodando:
 
 ```bash
-npm run build:e2e   # build de producao em .next-e2e (porta 3100)
-npm run test:e2e    # Playwright sobe o app e roda a suite
+npm run app:testes
 ```
 
-## CI
+Noutro terminal:
 
-O workflow em `.github/workflows/ci.yml` roda a cada push e em PR para a `main`: sobe um Postgres efemero, aplica migrations, roda o seed, e executa lint, typecheck e a suite e2e do Playwright. O status aparece no badge acima.
+| Suíte | Ferramenta | Comando |
+|---|---|---|
+| API | pytest + requests | `npm run test:api` |
+
+## Suíte de API
+
+`tests/api/`: 23 testes, 7 endpoints, 13 cenários negativos. Cada teste verifica status e corpo e cria seus próprios dados com uuid, então roda em qualquer ordem.
+
+Evidência da execução real: `evidencias/api/relatorio.html`, `evidencias/api/junit.xml` e `evidencias/api/execucao.log`.

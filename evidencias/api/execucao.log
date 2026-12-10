@@ -1,0 +1,36 @@
+============================= test session starts ==============================
+platform darwin -- Python 3.15.2, pytest-9.2.0, pluggy-1.7.0 -- /Users/camilamoi/Documents/enade-testes-funcionais/tests/api/.venv/bin/python3.15
+cachedir: .pytest_cache
+metadata: {'Python': '3.15.2', 'Platform': 'macOS-26.5.2-arm64-arm-64bit-Mach-O', 'Packages': {'pytest': '9.2.0', 'pluggy': '1.7.0'}, 'Plugins': {'metadata': '3.1.1', 'html': '4.2.0'}}
+rootdir: /Users/camilamoi/Documents/enade-testes-funcionais/tests/api
+configfile: pytest.ini
+plugins: metadata-3.1.1, html-4.2.0
+collecting ... collected 23 items
+
+tests/api/test_auth.py::test_login_professor_sucesso_devolve_usuario PASSED [  4%]
+tests/api/test_auth.py::test_login_senha_errada_401 PASSED               [  8%]
+tests/api/test_auth.py::test_login_corpo_invalido_400 PASSED             [ 13%]
+tests/api/test_auth.py::test_me_com_sessao_devolve_usuario_logado PASSED [ 17%]
+tests/api/test_auth.py::test_me_sem_cookie_401 PASSED                    [ 21%]
+tests/api/test_importar_questoes.py::test_importar_csv_utf8_valido_importa_2 PASSED [ 26%]
+tests/api/test_importar_questoes.py::test_importar_arquivo_zero_bytes_400 PASSED [ 30%]
+tests/api/test_importar_questoes.py::test_importar_arquivo_so_separadores_422 PASSED [ 34%]
+tests/api/test_importar_questoes.py::test_importar_so_cabecalho_422 PASSED [ 39%]
+tests/api/test_importar_questoes.py::test_importar_coluna_obrigatoria_ausente_422 PASSED [ 43%]
+tests/api/test_importar_questoes.py::test_importar_assunto_inexistente_404 PASSED [ 47%]
+tests/api/test_importar_questoes.py::test_importar_como_aluna_403 PASSED [ 52%]
+tests/api/test_tentativas.py::test_iniciar_tentativa_cria_em_andamento_sem_gabarito PASSED [ 56%]
+tests/api/test_tentativas.py::test_reiniciar_tentativa_em_andamento_retoma_a_mesma PASSED [ 60%]
+tests/api/test_tentativas.py::test_acoes_sobre_tentativa_entregue PASSED [ 65%]
+tests/api/test_tentativas.py::test_responder_em_andamento_salva PASSED   [ 69%]
+tests/api/test_tentativas.py::test_iniciar_tentativa_id_invalido_400 PASSED [ 73%]
+tests/api/test_tentativas.py::test_iniciar_tentativa_prova_inexistente_404 PASSED [ 78%]
+tests/api/test_tentativas.py::test_professor_nao_inicia_tentativa_403 PASSED [ 82%]
+tests/api/test_tentativas.py::test_aluna_fora_da_turma_nao_inicia_403 PASSED [ 86%]
+tests/api/test_turmas_health.py::test_health_200_ok PASSED               [ 91%]
+tests/api/test_turmas_health.py::test_listar_turmas_professor PASSED     [ 95%]
+tests/api/test_turmas_health.py::test_listar_turmas_sem_sessao_401 PASSED [100%]
+
+- generated xml file: /Users/camilamoi/Documents/enade-testes-funcionais/evidencias/api/junit.xml -
+- Generated html report: file:///Users/camilamoi/Documents/enade-testes-funcionais/evidencias/api/relatorio.html -
+============================== 23 passed in 0.54s ==============================
