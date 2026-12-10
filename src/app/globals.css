@@ -1,0 +1,20 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Fundo e cor base do core UEA (claro, sem dark mode do sistema na onda 1). */
+body {
+  color: #1f2a24;
+  background: #f4f6f4;
+  font-family: var(--font-inter), system-ui, sans-serif;
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+  /* eyebrow: rotulo curto verde em maiuscula */
+  .eyebrow {
+    letter-spacing: 0.08em;
+  }
+}

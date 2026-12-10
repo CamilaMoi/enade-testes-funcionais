@@ -1,0 +1,15 @@
+node_modules/
+.next/
+.next-e2e/
+.env
+*.log
+test-results/
+playwright-report/
+/playwright/.cache/
+uploads/
+tsconfig.tsbuildinfo
+gitleaks-report.json
+# suites da Entrega Unica
+.venv/
+__pycache__/
+.pytest_cache/

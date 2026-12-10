@@ -1,0 +1,23 @@
+# Mantem o contexto de build enxuto e, sobretudo, impede que segredos e artefatos locais entrem
+# na imagem. NUNCA remover .env / .env.* daqui: o .env real nao pode ir para dentro da imagem.
+node_modules
+.next
+.next-e2e
+.git
+.github
+test-results
+playwright-report
+playwright/.cache
+uploads
+tsconfig.tsbuildinfo
+gitleaks-report.json
+*.log
+
+# Segredos e ambiente local (o container recebe variaveis via env_file/environment do compose).
+.env
+.env.*
+!.env.example
+!.env.prod.example
+
+# Docs e prototipo nao entram na imagem.
+docs

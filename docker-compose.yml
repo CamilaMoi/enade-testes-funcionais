@@ -1,0 +1,21 @@
+services:
+  db:
+    image: postgres:16-alpine
+    container_name: enade_testes_db
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: enade
+      POSTGRES_PASSWORD: enade_dev
+      POSTGRES_DB: enade
+    ports:
+      - "5434:5432"
+    volumes:
+      - enade_testes_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U enade -d enade"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+volumes:
+  enade_testes_pgdata:

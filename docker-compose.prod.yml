@@ -1,0 +1,85 @@
+# docker-compose.prod.yml · producao self-host do ENADE Classroom (infra da faculdade).
+# NAO e o docker-compose.yml de dev (aquele so sobe o Postgres na porta 5433 para o app rodar
+# na maquina). Este sobe o app inteiro em container: Postgres 16 + app Next (imagem do
+# Dockerfile) + volume de uploads. As variaveis vem de .env.prod (copie de .env.prod.example).
+#
+# Subir:    docker compose -f docker-compose.prod.yml --env-file .env.prod up -d --build
+# Derrubar: docker compose -f docker-compose.prod.yml --env-file .env.prod down
+# As migrations sao aplicadas pelo servico `migrate` (um container de vida curta, construido a
+# partir do estagio `builder` do Dockerfile, que tem o toolchain completo do Prisma) ANTES do
+# `app` subir. O `app` so inicia depois que `migrate` termina com sucesso.
+#
+# INCIDENTE (14/09/2026, corrigido aqui): sem `name:` explicito, o Compose usa o nome da PASTA
+# como nome do projeto. Como este arquivo e o docker-compose.yml de DEV vivem na mesma pasta,
+# os dois caiam no MESMO projeto ("app"), e um `down -v` deste arquivo removeu o container de
+# dev como "orfao do projeto" (o volume de dados sobreviveu por sorte, por ter nome diferente).
+# O `name:` abaixo isola este projeto para sempre; nunca remova.
+name: enade-prod
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: enade_prod_db
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      POSTGRES_DB: ${POSTGRES_DB}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    # Sem publicar porta para o host: o banco so e acessivel pela rede interna do compose.
+    # Para inspecao pontual, use `docker compose ... exec postgres psql ...`.
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER} -d ${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  # Servico de vida curta: aplica as migrations e sai. Usa o estagio `builder` do Dockerfile
+  # (npm ci completo, toolchain do Prisma intacto) em vez da imagem final enxuta do `app`.
+  migrate:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      target: builder
+    image: enade-classroom:migrate
+    container_name: enade_prod_migrate
+    restart: "no"
+    env_file:
+      - .env.prod
+    command: ["npx", "prisma", "migrate", "deploy"]
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: enade-classroom:prod
+    container_name: enade_prod_app
+    restart: unless-stopped
+    env_file:
+      - .env.prod
+    ports:
+      - "3000:3000"
+    volumes:
+      # Storage local dos uploads (imagens de questao, PDFs de material, fotos de perfil).
+      # Mapeado para /app/uploads, que e onde o adaptador LOCAL grava (process.cwd()/uploads).
+      - uploads:/app/uploads
+    depends_on:
+      postgres:
+        condition: service_healthy
+      migrate:
+        condition: service_completed_successfully
+    healthcheck:
+      # node puro (a imagem slim nao tem curl/wget): bate no /api/health e falha se != 200.
+      test: ["CMD", "node", "-e", "require('http').get('http://127.0.0.1:3000/api/health',r=>process.exit(r.statusCode===200?0:1)).on('error',()=>process.exit(1))"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 30s
+
+volumes:
+  pgdata:
+  uploads:

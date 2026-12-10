@@ -1,0 +1,13 @@
+enunciado,alternativa_a,alternativa_b,alternativa_c,alternativa_d,correta,justificativa_a,justificativa_b,justificativa_c,justificativa_d,fonte
+"Analise o trecho de código a seguir:
+
+  for (int i = 0; i < n; i++)
+    soma += v[i];
+
+Qual a complexidade de tempo do laço acima?","O(1)","O(log n)","O(n)","O(n^2)","C","O laço não é constante:
+ele depende de n.","Não há divisão do espaço de busca;
+logo não é logarítmico.","Correto: o laço executa
+exatamente n iterações,
+uma por elemento.","Não há laço aninhado,
+então não é quadrático.","ENADE 2015"
+"Em uma tabela relacional normalizada até a 3FN, o que caracteriza uma dependência transitiva?","Um atributo não-chave depende de outro atributo não-chave","A chave primária é composta por dois atributos","Todo atributo depende funcionalmente da chave","Não existem atributos multivalorados","A","Correto: A -> B e B -> C configura transitividade, violando a 3FN.","Chave composta é característica da 2FN, não define transitividade.","Isso é a definição de 2FN plena, não de dependência transitiva.","Ausência de multivalorados é a 1FN.","ENADE 2021"

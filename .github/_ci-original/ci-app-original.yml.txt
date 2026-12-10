@@ -1,0 +1,93 @@
+name: CI
+
+# Dispara em qualquer push e em pull request para a main.
+on:
+  push:
+  pull_request:
+    branches: [main]
+
+jobs:
+  ci:
+    name: lint, typecheck, build e e2e
+    runs-on: ubuntu-latest
+
+    # Postgres efemero para migrations, seed e e2e. Credenciais batem com a DATABASE_URL do job.
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: enade
+          POSTGRES_PASSWORD: enade_dev
+          POSTGRES_DB: enade
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U enade -d enade"
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 10
+
+    env:
+      # Aponta para o service Postgres exposto em localhost:5432 no runner.
+      DATABASE_URL: postgresql://enade:enade_dev@localhost:5432/enade?schema=public
+      # DIRECT_URL: exigida pelo schema (datasource.directUrl); sem pooler no CI, igual a DATABASE_URL.
+      DIRECT_URL: postgresql://enade:enade_dev@localhost:5432/enade?schema=public
+      # Segredo de teste dedicado ao CI (>=32 chars). Ambiente efemero, nao e segredo real:
+      # sem ele, start:e2e roda em modo producao e o app lanca por causa do H1.
+      JWT_SECRET: ci-test-secret-enade-classroom-0123456789abcdef
+      # Suite hermetica: grava no disco, nao usa R2; email so no console, nao envia de verdade.
+      STORAGE_DRIVER: local
+      EMAIL_DRIVER: console
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node 22
+        uses: actions/setup-node@v4
+        with:
+          # Node 22: a suite de unidade roda no runner nativo (node:test via tsx) e o
+          # relatorio de cobertura usa --test-coverage-exclude, que so existe a partir do 22.
+          node-version: 22
+          cache: npm
+
+      - name: Instalar dependencias
+        run: npm ci
+
+      - name: Instalar navegador do Playwright (chromium)
+        run: npx playwright install --with-deps chromium
+
+      - name: Aplicar migrations
+        run: ./node_modules/.bin/prisma migrate deploy
+
+      - name: Rodar o seed
+        run: npx tsx prisma/seed.ts
+
+      - name: Build de e2e (.next-e2e)
+        # start:e2e serve .next-e2e; sem este build nao ha o que servir na porta 3100.
+        run: npm run build:e2e
+
+      - name: Lint
+        run: npm run lint
+
+      - name: Typecheck
+        run: npx tsc --noEmit
+
+      - name: Testes de unidade com cobertura
+        # Suite de unidade (node:test via tsx): pura, sem servidor e sem banco. Roda antes do
+        # e2e porque e rapida e falha cedo. O relatorio de cobertura fica no log do job.
+        run: npm run test:unit:cobertura
+
+      - name: Testes e2e (Playwright)
+        # --retries=2 absorve flakiness de timing do runner (ex: corrida de navegacao no
+        # teste de duas abas concorrentes); e uma configuracao de AMBIENTE do CI, nao muda o
+        # teste. --reporter=list,html gera o playwright-report/ para o artefato de debug.
+        run: npx playwright test --retries=2 --reporter=list,html
+
+      - name: Subir relatorio do Playwright em caso de falha
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: playwright-report
+          path: playwright-report/
+          retention-days: 7

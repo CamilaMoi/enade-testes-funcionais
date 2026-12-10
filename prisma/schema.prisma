@@ -1,0 +1,357 @@
+// ENADE Classroom · schema.prisma onda 1
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+  // directUrl: usado SO pelo Prisma CLI (migrate, studio), nunca em runtime da aplicacao.
+  // Necessario com Neon: DATABASE_URL aponta para o POOLER (para o app rodar em serverless
+  // sem estourar conexoes); migrations precisam da conexao DIRETA, sem pooler. Se DIRECT_URL
+  // nao estiver definida (self-host sem pooler), cai na mesma DATABASE_URL.
+  directUrl = env("DIRECT_URL")
+}
+
+// ---------------------------------------------------------------------------
+// Enums
+// ---------------------------------------------------------------------------
+
+enum TipoUsuario {
+  aluno
+  professor
+
+  @@map("tipo_usuario")
+}
+
+enum StatusInscricao {
+  ativa
+  cancelada
+
+  @@map("status_inscricao")
+}
+
+enum TipoQuestao {
+  multipla_escolha
+  discursiva
+
+  @@map("tipo_questao")
+}
+
+enum StatusProva {
+  rascunho
+  publicada
+  encerrada
+
+  @@map("status_prova")
+}
+
+enum StatusTentativa {
+  em_andamento
+  entregue
+
+  @@map("status_tentativa")
+}
+
+// ---------------------------------------------------------------------------
+// Hierarquia academica
+// ---------------------------------------------------------------------------
+
+model Curso {
+  id           Int          @id @default(autoincrement())
+  nome         String
+
+  ofertas      CursoOferta[]
+  materias     Materia[]
+  assuntos     Assunto[]
+
+  @@map("curso")
+}
+
+model CursoOferta {
+  id       Int    @id @default(autoincrement())
+  curso_id Int
+  turno    String
+  codigo   String @unique
+
+  curso    Curso  @relation(fields: [curso_id], references: [id])
+  alunos   Aluno[]
+
+  @@map("curso_oferta")
+}
+
+model Materia {
+  id       Int    @id @default(autoincrement())
+  curso_id Int
+  nome     String
+  codigo   String
+
+  curso    Curso  @relation(fields: [curso_id], references: [id])
+  turmas   Turma[]
+
+  @@map("materia")
+}
+
+// ---------------------------------------------------------------------------
+// Usuarios (especializacao)
+// ---------------------------------------------------------------------------
+
+model Usuario {
+  id          Int         @id @default(autoincrement())
+  nome        String
+  email       String      @unique
+  senha_hash  String
+  foto_url    String?
+  tipo        TipoUsuario
+
+  aluno       Aluno?
+  professor   Professor?
+  tokens_recuperacao TokenRecuperacaoSenha[]
+
+  @@map("usuario")
+}
+
+// ---------------------------------------------------------------------------
+// Recuperacao de senha
+// ---------------------------------------------------------------------------
+// Token de redefinicao de senha enviado por email. O banco guarda SEMPRE o hash (sha256) do
+// token, nunca o valor cru; o valor cru vive so no link do email. Token expira (expira_em) e
+// e single-use (usado_em). Ao usar ou ao pedir de novo, os anteriores nao usados sao invalidados.
+model TokenRecuperacaoSenha {
+  id         Int       @id @default(autoincrement())
+  usuario_id Int
+  token_hash String
+  expira_em  DateTime  @db.Timestamptz
+  usado_em   DateTime? @db.Timestamptz
+  criado_em  DateTime  @default(now()) @db.Timestamptz
+
+  usuario    Usuario   @relation(fields: [usuario_id], references: [id])
+
+  @@index([usuario_id])
+  @@map("token_recuperacao_senha")
+}
+
+model Aluno {
+  usuario_id      Int         @id
+  matricula       String      @unique
+  curso_oferta_id Int
+
+  usuario         Usuario     @relation(fields: [usuario_id], references: [id])
+  curso_oferta    CursoOferta @relation(fields: [curso_oferta_id], references: [id])
+
+  inscricoes      Inscricao[]
+  tentativas      Tentativa[]
+
+  @@map("aluno")
+}
+
+model Professor {
+  usuario_id Int     @id
+
+  usuario    Usuario @relation(fields: [usuario_id], references: [id])
+  turmas     Turma[]
+
+  @@map("professor")
+}
+
+// ---------------------------------------------------------------------------
+// Turma e inscricao
+// ---------------------------------------------------------------------------
+
+model Turma {
+  id              Int       @id @default(autoincrement())
+  materia_id      Int
+  professor_id    Int
+  codigo_convite  String    @unique
+  periodo         String
+  criada_em       DateTime  @default(now()) @db.Timestamptz
+
+  materia         Materia   @relation(fields: [materia_id], references: [id])
+  professor       Professor @relation(fields: [professor_id], references: [usuario_id])
+
+  inscricoes      Inscricao[]
+  provas          Prova[]
+  materiais       Material[]
+
+  @@map("turma")
+}
+
+model Inscricao {
+  id          Int             @id @default(autoincrement())
+  aluno_id    Int
+  turma_id    Int
+  status      StatusInscricao @default(ativa)
+  inscrito_em DateTime        @default(now()) @db.Timestamptz
+
+  aluno       Aluno           @relation(fields: [aluno_id], references: [usuario_id])
+  turma       Turma           @relation(fields: [turma_id], references: [id])
+
+  @@unique([aluno_id, turma_id])
+  @@map("inscricao")
+}
+
+// ---------------------------------------------------------------------------
+// Banco de questoes
+// ---------------------------------------------------------------------------
+
+model Assunto {
+  id       Int     @id @default(autoincrement())
+  curso_id Int
+  nome     String
+
+  curso    Curso   @relation(fields: [curso_id], references: [id])
+
+  questoes      Questao[]
+  prova_assuntos ProvaAssunto[]
+  materiais      Material[]
+
+  @@unique([curso_id, nome])
+  @@map("assunto")
+}
+
+model Questao {
+  id         Int         @id @default(autoincrement())
+  assunto_id Int
+  enunciado  String
+  tipo       TipoQuestao @default(multipla_escolha)
+  fonte      String?
+  criada_em  DateTime    @default(now()) @db.Timestamptz
+  // caminho relativo da imagem no volume de uploads (questoes/<id>.<ext>); null = sem imagem.
+  imagem_url String?
+  // guia de correcao da questao discursiva (o que o professor espera na resposta).
+  // Obrigatoria na criacao de discursiva; sempre null em multipla escolha.
+  resposta_esperada String?
+
+  assunto       Assunto       @relation(fields: [assunto_id], references: [id])
+  alternativas  Alternativa[]
+  prova_questoes ProvaQuestao[]
+  respostas     Resposta[]
+
+  @@index([assunto_id])
+  @@map("questao")
+}
+
+model Alternativa {
+  id           Int     @id @default(autoincrement())
+  questao_id   Int
+  ordem        Int
+  texto        String
+  correta      Boolean
+  justificativa String
+
+  questao    Questao    @relation(fields: [questao_id], references: [id])
+  respostas  Resposta[]
+
+  @@map("alternativa")
+}
+
+// ---------------------------------------------------------------------------
+// Provas
+// ---------------------------------------------------------------------------
+
+model Prova {
+  id                Int         @id @default(autoincrement())
+  turma_id          Int
+  titulo            String
+  prazo             DateTime    @db.Timestamptz
+  duracao_min       Int
+  total_questoes    Int
+  permitir_repetidas Boolean    @default(false)
+  status            StatusProva @default(rascunho)
+  criada_em         DateTime    @default(now()) @db.Timestamptz
+
+  turma          Turma          @relation(fields: [turma_id], references: [id])
+  prova_assuntos ProvaAssunto[]
+  prova_questoes ProvaQuestao[]
+  tentativas     Tentativa[]
+
+  @@index([turma_id, status])
+  @@map("prova")
+}
+
+model ProvaAssunto {
+  id          Int    @id @default(autoincrement())
+  prova_id    Int
+  assunto_id  Int
+  quantidade  Int
+
+  prova   Prova   @relation(fields: [prova_id], references: [id])
+  assunto Assunto @relation(fields: [assunto_id], references: [id])
+
+  @@unique([prova_id, assunto_id])
+  @@map("prova_assunto")
+}
+
+model ProvaQuestao {
+  id         Int @id @default(autoincrement())
+  prova_id   Int
+  questao_id Int
+  ordem      Int
+
+  prova   Prova   @relation(fields: [prova_id], references: [id])
+  questao Questao @relation(fields: [questao_id], references: [id])
+
+  @@unique([prova_id, questao_id])
+  @@map("prova_questao")
+}
+
+// ---------------------------------------------------------------------------
+// Execucao
+// ---------------------------------------------------------------------------
+
+model Tentativa {
+  id           Int             @id @default(autoincrement())
+  prova_id     Int
+  aluno_id     Int
+  iniciada_em  DateTime        @default(now()) @db.Timestamptz
+  entregue_em  DateTime?       @db.Timestamptz
+  status       StatusTentativa @default(em_andamento)
+  nota         Decimal?        @db.Decimal(5, 2)
+
+  prova     Prova      @relation(fields: [prova_id], references: [id])
+  aluno     Aluno      @relation(fields: [aluno_id], references: [usuario_id])
+  respostas Resposta[]
+
+  @@unique([prova_id, aluno_id])
+  @@map("tentativa")
+}
+
+model Resposta {
+  id             Int      @id @default(autoincrement())
+  tentativa_id   Int
+  questao_id     Int
+  alternativa_id Int?
+  respondida_em  DateTime @default(now()) @db.Timestamptz
+  // resposta escrita da questao discursiva (null em multipla escolha).
+  texto                String?
+  // correcao manual do professor (0-100). null = ainda nao corrigida.
+  nota_manual          Decimal?  @db.Decimal(5, 2)
+  comentario_professor String?
+  corrigida_em         DateTime? @db.Timestamptz
+
+  tentativa   Tentativa    @relation(fields: [tentativa_id], references: [id])
+  questao     Questao      @relation(fields: [questao_id], references: [id])
+  alternativa Alternativa? @relation(fields: [alternativa_id], references: [id])
+
+  @@unique([tentativa_id, questao_id])
+  @@map("resposta")
+}
+
+// ---------------------------------------------------------------------------
+// Material (onda 2)
+// ---------------------------------------------------------------------------
+
+model Material {
+  id          Int      @id @default(autoincrement())
+  turma_id    Int
+  assunto_id  Int?
+  titulo      String
+  arquivo_url String
+  enviado_em  DateTime @default(now()) @db.Timestamptz
+
+  turma   Turma    @relation(fields: [turma_id], references: [id])
+  assunto Assunto? @relation(fields: [assunto_id], references: [id])
+
+  @@map("material")
+}

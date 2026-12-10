@@ -1,0 +1,45 @@
+{
+  "name": "app",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "next lint",
+    "build:e2e": "NEXT_DIST_DIR=.next-e2e next build",
+    "start:e2e": "NEXT_DIST_DIR=.next-e2e next start",
+    "test:e2e": "playwright test",
+    "test:unit": "tsx --test \"tests/unit/**/*.test.ts\"",
+    "test:unit:cobertura": "tsx --test --experimental-test-coverage --test-coverage-exclude=\"tests/**\" --test-coverage-exclude=\"src/server/storage/**\" \"tests/unit/**/*.test.ts\""
+  },
+  "dependencies": {
+    "@aws-sdk/client-s3": "^3.1131.0",
+    "@prisma/client": "^6.19.3",
+    "adm-zip": "^0.6.0",
+    "bcryptjs": "^3.0.3",
+    "jose": "^6.2.11",
+    "next": "14.2.35",
+    "prisma": "^6.19.3",
+    "react": "^18",
+    "react-dom": "^18",
+    "zod": "^4.5.4"
+  },
+  "prisma": {
+    "seed": "node_modules/.bin/tsx prisma/seed.ts"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.62.1",
+    "@types/adm-zip": "^0.5.8",
+    "@types/bcryptjs": "^2.4.6",
+    "@types/node": "^20",
+    "@types/react": "^18",
+    "@types/react-dom": "^18",
+    "eslint": "^8",
+    "eslint-config-next": "14.2.35",
+    "postcss": "^8",
+    "tailwindcss": "^3.4.1",
+    "tsx": "^4.23.13",
+    "typescript": "^5"
+  }
+}
