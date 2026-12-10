@@ -98,7 +98,7 @@ Execução real em 09/12/2026, na máquina local, com o app na porta 3100 e o ba
 | UI | 11 passed, 0 failed | [`evidencias/ui/relatorio-html/`](evidencias/ui/relatorio-html) · [`junit.xml`](evidencias/ui/junit.xml) · [`execucao.log`](evidencias/ui/execucao.log) · [capturas](evidencias/ui/artefatos) |
 | Unidade (extra) | 269 passed, 0 failed, cobertura de linhas 92,12% | [`evidencias/extras/unidade-cobertura.log`](evidencias/extras/unidade-cobertura.log) · [`unidade-junit.xml`](evidencias/extras/unidade-junit.xml) |
 
-O pipeline de CI (badge no topo) roda as três suítes de novo, do zero, a cada push.
+O pipeline de CI (badge no topo) roda as três suítes de novo, do zero, num runner limpo do GitHub, a cada push. Primeira execução, em 09/12/2026: API 23 passed, UI 11 passed, unidade 269 passed, com cobertura de linhas de 91,95% no runner. Os relatórios ficam como artefato `relatorios-testes` em cada execução da aba Actions.
 
 ## Extras
 
